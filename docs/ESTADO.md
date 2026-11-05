@@ -4,7 +4,7 @@
 > El plan completo está en [`plan_siguientes_pasos.md`](plan_siguientes_pasos.md) y las decisiones en [`decisiones.md`](decisiones.md).
 
 **Fase actual:** F0 — Arranque
-**Próximo paso concreto:** descargar y evaluar los datos de Bogotá (F0, tarea 2). Decidir a más tardar el **domingo 8-nov**.
+**Próximo paso concreto:** investigar parámetros de costo y llenar `config/cost_params.yaml` (F0, tarea 4); luego `scripts/prepare_bogota.py` y `scripts/prepare_pems_bay.py`. Cada mañana: `/eventos-atipicos` del día hábil anterior.
 **Fecha de entrega:** primeras dos semanas de diciembre 2026 (fecha exacta pendiente). Plan mínimo si es el 7-dic: ver [F6](fases/F6_redaccion_y_entrega.md).
 
 ## Avance por fase
@@ -26,7 +26,7 @@ Leyenda: ⚪ pendiente · 🟡 en curso · 🟢 completa / estable · 🔴 bloqu
 
 | Fecha | Hito |
 |---|---|
-| dom 8-nov | Decisión sobre Bogotá (si no sirve → METR-LA el 10-nov) |
+| ~~dom 8-nov~~ | ~~Decisión sobre Bogotá~~ ✅ tomada el 4-nov (D-11) |
 | vie 13-nov | Congelar definición del retraso y periodos pico/valle |
 | lun 16-nov | Decisión SARIMA estacional vs. fallback Fourier |
 | mar 24-nov | Congelar configuración de modelos (tag `config-frozen`) |
@@ -37,6 +37,11 @@ Leyenda: ⚪ pendiente · 🟡 en curso · 🟢 completa / estable · 🔴 bloqu
 ## Bitácora de sesiones
 
 <!-- La más reciente arriba. Formato: fecha · qué se hizo · qué sigue · bloqueos -->
+
+### 2026-11-04 (2.ª sesión)
+- **Hecho:** evaluados los datasets de práctica con 2 agentes → Bogotá Bitcarrier cumple (10 rutas, 98.6 %) y PEMS-BAY como gemelo estructural de 10 min (D-11); skill `/eventos-atipicos` creada y probada (sin eventos el 4-nov; noticias del mismo día aún no indexadas); bitácoras `context/` y `docs/bitacora_recoleccion.md` creadas.
+- **Sigue:** parámetros de costo (F0-4), esqueleto del informe (F0-5), scripts `prepare_*`; revisar eventos del 4 y 5-nov el viernes por la mañana.
+- **Bloqueos:** ninguno.
 
 ### 2026-11-04
 - **Hecho:** recolector desplegado (Cloud Run Job + Scheduler, cada 10 min, lun-vie 05:00-20:50) con Google, TomTom y Mapbox; 5 corredores × 2 sentidos fijados; cuota diaria de Routes API (1,100); alerta por correo; repositorio privado en GitHub. Probados Mapbox (incorporado) y HERE (descartado). Plan maestro generado y dividido en fases.

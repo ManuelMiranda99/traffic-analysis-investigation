@@ -2,6 +2,7 @@
 
 **Objetivo:** construir y probar de punta a punta los tres modelos, la validación cronológica y las métricas usando Bogotá (o METR-LA), para que con los datos de Guatemala solo haya que "darle play".
 **Depende de:** F0 (datos de Bogotá listos). En paralelo con F1.
+**Datasets de práctica (D-11):** Bogotá Bitcarrier (15 min, realista, huecos reales) y PEMS-BAY (10 min / 96 franjas, gemelo estructural de Guatemala). **Parametrizar `freq` y `season_length`**: el mismo código debe correr con 15 min (Bogotá; horizontes 15/30/60) y 10 min (PEMS-BAY y Guatemala; horizontes 10/15/20/30/60).
 **Plan maestro:** secciones 4.1–4.7 y 5; promesas P4–P8.
 
 ## Tareas
@@ -12,14 +13,14 @@
    - **Medir el tiempo de ajuste.** Si es > 5 min por ruta o no converge → fallback: SARIMAX con términos de Fourier de periodo 96 (K = 4–8) + dummies de dow. **Decidir el lun 16-nov.**
 4. [ ] **`analysis/models/gbm.py`:** LightGBM global (10 rutas, `route_id` categórica), directo por horizonte (10, 15, 20, 30, 60 min). Features: lags t…t−6, diferencias, medias móviles, lag 96 y 480, perfil HA de la franja objetivo, calendario, lluvia, sentido opuesto y otros corredores; variables de Mapbox (tiempo típico, congestión) solo con información ≤ t.
 5. [ ] **`analysis/evaluate.py`:** RMSE y MAE por modelo × horizonte × corredor × sentido × periodo; skill vs. HA; intervalos por bootstrap por bloques de día.
-6. [ ] **`scripts/run_backtest.py --dataset bogota|guatemala --fold N`.**
+6. [ ] **`scripts/run_backtest.py --dataset bogota|pems_bay|guatemala --fold N`.**
 7. [ ] **`notebooks/03_bogota_pipeline.ipynb`:** curva de aprendizaje entrenando con 1, 2 y 3 semanas (anticipa si HA-franja es viable con pocos datos).
 8. [ ] **Pruebas:** `tests/test_splits_no_leakage.py` (max(train) < min(test); features solo con información ≤ t).
 
 ## Entregables
 
 - [ ] Módulos `splits.py`, `baseline.py`, `sarima.py`, `gbm.py`, `evaluate.py` y `scripts/run_backtest.py`.
-- [ ] Backtest completo en Bogotá: tabla de métricas de los 3 modelos.
+- [ ] Backtest completo en Bogotá y PEMS-BAY: tabla de métricas de los 3 modelos. El tiempo de ajuste de SARIMA(s=96) se mide en PEMS-BAY.
 - [ ] Notebook 03 (solo para el **Anexo B**; nunca en resultados).
 - [ ] Decisión SARIMA vs. fallback registrada en `docs/decisiones.md` (16-nov).
 - [ ] Pruebas de no fuga pasando.

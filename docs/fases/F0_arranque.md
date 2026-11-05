@@ -7,12 +7,12 @@
 ## Tareas
 
 1. [x] Probar Mapbox y HERE → Mapbox incorporado, HERE descartado (D-05, D-06).
-2. [ ] **Evaluar datos de Bogotá** (`scripts/prepare_bogota.py`).
+2. [x] **Evaluar datos de Bogotá** — cumple (D-11). Bitcarrier oct–nov 2022 + PEMS-BAY como gemelo estructural. Falta pasar la lógica a `scripts/prepare_bogota.py` y `scripts/prepare_pems_bay.py` (scripts de evaluación en `scripts/external_eval/`) (`scripts/prepare_bogota.py`).
    - Fuente: datos abiertos de Bogotá, Secretaría Distrital de Movilidad, "Velocidad Actual en Vía" (y alternativas del catálogo).
    - **Criterio de aceptación:** ≥ 4 semanas continuas de días hábiles, resolución ≤ 15 min, ≥ 10 tramos, longitud del tramo disponible.
    - Si no cumple → **METR-LA** (a más tardar el 10-nov). Si METR-LA también falla → datos sintéticos (solo para pruebas).
    - Registrar la decisión en `docs/decisiones.md`.
-3. [ ] **Crear bitácoras versionadas:**
+3. [x] **Crear bitácoras versionadas:** (+ skill `/eventos-atipicos` y `context/dias_revisados.csv`)
    - `context/eventos_atipicos.csv` con columnas `fecha,hora_ini,hora_fin,corridor_id,tipo,fuente_url,nota`.
    - `docs/bitacora_recoleccion.md` (franjas perdidas y su causa).
 4. [ ] **Investigar parámetros de costo** y llenar `config/cost_params.yaml` (valor, rango, fuente, fecha de consulta):
@@ -25,9 +25,9 @@
 
 ## Entregables
 
-- [ ] `scripts/prepare_bogota.py` y `data/external/bogota/panel.parquet` (o METR-LA en el mismo esquema).
-- [ ] Decisión sobre Bogotá registrada en `docs/decisiones.md`.
-- [ ] `context/eventos_atipicos.csv` y `docs/bitacora_recoleccion.md` creados.
+- [ ] `scripts/prepare_bogota.py` → `data/external/bogota/panel.parquet` y `scripts/prepare_pems_bay.py` → `data/external/pems_bay/panel.parquet`, ambos con el esquema de Guatemala (borrador ya existe en `data/external/bogota/processed/panel_10rutas.parquet`).
+- [x] Decisión sobre Bogotá registrada en `docs/decisiones.md` (D-11).
+- [x] `context/eventos_atipicos.csv` y `docs/bitacora_recoleccion.md` creados.
 - [ ] `config/cost_params.yaml` con al menos el 50 % de los parámetros con fuente.
 - [ ] `reports/informe/` con la estructura de secciones.
 

@@ -22,3 +22,9 @@
 **D-09 (2026-11-04) — Trabajo individual.** Manuel ejecuta todas las fases; se elimina el reparto por roles del plan maestro (sección 10).
 
 **D-10 (2026-11-04) — Control de gasto.** Cuota diaria de Routes API = 1,100 solicitudes (Route Matrix = 0) y alerta por correo ante errores del recolector. Presupuesto con alertas en la cuenta de facturación del compañero: confirmado por Manuel (no verificable desde su usuario porque no tiene acceso a esa cuenta de facturación).
+
+**D-11 (2026-11-04) — Datos de práctica: Bogotá "Velocidades Bitcarrier" (principal) + PEMS-BAY (secundario). METR-LA queda descartado.**
+- *Bogotá Bitcarrier* (Secretaría de Movilidad, datos.movilidadbogota.gov.co; oct–nov 2022): tiempos de viaje observados por Bluetooth/WiFi, 15 min, 663 tramos con longitud, 8 semanas hábiles continuas; 10 rutas armadas (NQS, Av. Boyacá, Carrera 7.ª, Calle 80, Av. Caracas × 2 sentidos) con ~98.6 % de completitud. Cumple el criterio de F0. Es el análogo más realista (ciudad latinoamericana, corredores urbanos, huecos reales). Calle 26, Autopista Norte y Av. 68 no sirven (cadenas cortas o incompletas).
+- *PEMS-BAY* (Zenodo 5146275, CC-BY-4.0; ene–jun 2017): velocidades de detectores en autopistas, 5 min → **se reagrega exactamente a 10 min y 96 franjas lun-vie 05:00-20:50**, igual que Guatemala, con 26 semanas hábiles y casi sin faltantes. 10 rutas de ~9.5 km (I-85, US-101, I-280, I-680, I-880 × 2 sentidos). Es el "gemelo estructural": permite probar SARIMA con periodo 96 y horizontes de 10/20 min que Bogotá (15 min) no tiene.
+- *METR-LA*: sin autopista ni sentido en los metadatos, 8 % de faltantes; solo se usaría para probar huecos reales si hiciera falta.
+- Consecuencia: el pipeline debe parametrizar el paso (`freq`) y la estacionalidad (`season_length`) en vez de fijar 10 min y 96. Resultados de ambos datasets solo en el Anexo B.
