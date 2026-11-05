@@ -9,7 +9,13 @@ Facturación (nov-2026):
   como "Compute Routes Pro" (5,000 gratis/mes, luego USD 10 por 1,000).
   TRAFFIC_UNAWARE se cobra como "Essentials" (10,000 gratis/mes); solo se usa en
   `probe` para revisar corredores.
-- TomTom: 20,000 solicitudes gratis/mes para Routing.
+- TomTom: 20,000 solicitudes gratis/mes para Routing. SIN tráfico en vivo en Guatemala
+  (solo sirve como flujo libre independiente).
+- Mapbox: Directions (perfil driving-traffic) ~100,000 solicitudes gratis/mes. Tiene datos
+  de congestión en Guatemala, pero no devuelve tiempo de flujo libre: devuelve el tiempo
+  actual, el típico para esa hora y el nivel de congestión por segmento (0-100).
+  driving-traffic admite como máximo 3 coordenadas (origen, 1 punto intermedio, destino).
+- HERE: probado el 2026-11-04 y descartado (sin tráfico en Guatemala).
 """
 
 from __future__ import annotations
@@ -22,6 +28,7 @@ import httpx
 
 GOOGLE_URL = "https://routes.googleapis.com/directions/v2:computeRoutes"
 TOMTOM_URL = "https://api.tomtom.com/routing/1/calculateRoute/{locations}/json"
+MAPBOX_URL = "https://api.mapbox.com/directions/v5/mapbox/driving-traffic/{coords}"
 
 GOOGLE_FIELDS_COLLECT = "routes.duration,routes.staticDuration,routes.distanceMeters"
 GOOGLE_FIELDS_PROBE = (
@@ -164,6 +171,40 @@ def tomtom_route(client: httpx.Client, key: str, route: Route) -> dict[str, Any]
             historic_duration_s=_float_or_none(s.get("historicTrafficTravelTimeInSeconds")),
             traffic_delay_s=_float_or_none(s.get("trafficDelayInSeconds")),
             distance_m=s.get("lengthInMeters"),
+        )
+    else:
+        out.update(ok=False, error=_error_text(raw))
+    return out
+
+
+def mapbox_route(client: httpx.Client, token: str, route: Route) -> dict[str, Any]:
+    # Solo se usa el punto intermedio central (límite de 3 coordenadas en driving-traffic).
+    mid = route.via[len(route.via) // 2] if route.via else None
+    points = [route.origin, *([mid] if mid else []), route.destination]
+    url = MAPBOX_URL.format(coords=";".join(f"{p.lng:.6f},{p.lat:.6f}" for p in points))
+    params = {
+        "access_token": token,
+        "overview": "false",
+        "annotations": "congestion_numeric",
+        "waypoints": f"0;{len(points) - 1}",  # el intermedio es de paso, no parada
+    }
+    resp = _request_with_retry(lambda: client.get(url, params=params))
+    raw = _safe_json(resp)
+    out: dict[str, Any] = {"provider": "mapbox", "http_status": resp.status_code, "raw": raw}
+    routes = raw.get("routes") if isinstance(raw, dict) else None
+    if resp.status_code == 200 and routes:
+        r0 = routes[0]
+        cong = [x for leg in r0.get("legs", []) for x in leg.get("annotation", {}).get("congestion_numeric", [])]
+        known = [x for x in cong if x is not None]
+        out.update(
+            ok=True,
+            duration_s=float(r0["duration"]),
+            static_duration_s=None,  # Mapbox no expone flujo libre
+            typical_duration_s=_float_or_none(r0.get("duration_typical")),
+            distance_m=r0.get("distance"),
+            congestion_known_share=len(known) / len(cong) if cong else None,
+            congestion_mean=sum(known) / len(known) if known else None,
+            congestion_high_share=sum(x >= 60 for x in known) / len(known) if known else None,
         )
     else:
         out.update(ok=False, error=_error_text(raw))

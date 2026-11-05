@@ -3,7 +3,7 @@
 Se ejecuta una vez por franja de 10 minutos (Cloud Scheduler -> Cloud Run Job).
 
 Variables de entorno:
-  GOOGLE_MAPS_API_KEY, TOMTOM_API_KEY  llaves (en la nube vienen de Secret Manager)
+  GOOGLE_MAPS_API_KEY, TOMTOM_API_KEY, MAPBOX_ACCESS_TOKEN  llaves (en la nube: Secret Manager)
   PROVIDERS        lista separada por comas (default "google,tomtom")
   OUTPUT_BUCKET    bucket de GCS; si no existe, se escribe en ./data/raw
   CORRIDORS_PATH   default config/corridors.json
@@ -26,7 +26,7 @@ from zoneinfo import ZoneInfo
 
 import httpx
 
-from .providers import LatLng, Route, google_route, tomtom_route
+from .providers import LatLng, Route, google_route, mapbox_route, tomtom_route
 
 TZ = ZoneInfo("America/Guatemala")
 SCHEMA_VERSION = 1
@@ -68,6 +68,7 @@ def collect(force: bool = False, dry_run: bool = False) -> int:
     keys = {
         "google": os.environ.get("GOOGLE_MAPS_API_KEY", "").strip(),
         "tomtom": os.environ.get("TOMTOM_API_KEY", "").strip(),
+        "mapbox": os.environ.get("MAPBOX_ACCESS_TOKEN", "").strip(),
     }
     for p in providers:
         if not keys.get(p):
@@ -86,8 +87,10 @@ def collect(force: bool = False, dry_run: bool = False) -> int:
         try:
             if provider == "google":
                 res = google_route(client, keys["google"], route)
-            else:
+            elif provider == "tomtom":
                 res = tomtom_route(client, keys["tomtom"], route)
+            else:
+                res = mapbox_route(client, keys["mapbox"], route)
         except Exception as exc:  # error de red tras reintentos
             res = {
                 "provider": provider,
