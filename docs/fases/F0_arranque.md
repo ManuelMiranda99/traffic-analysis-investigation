@@ -1,0 +1,36 @@
+# F0 — Arranque (jue 5 – dom 8 nov)
+
+**Objetivo:** dejar listo todo lo que no depende de tener muchos datos de Guatemala: los datos de Bogotá para practicar, las bitácoras y los parámetros económicos del costo.
+**Depende de:** nada (la recolección ya corre).
+**Plan maestro:** secciones 2 (F0), 3.3, 5 y 6.
+
+## Tareas
+
+1. [x] Probar Mapbox y HERE → Mapbox incorporado, HERE descartado (D-05, D-06).
+2. [ ] **Evaluar datos de Bogotá** (`scripts/prepare_bogota.py`).
+   - Fuente: datos abiertos de Bogotá, Secretaría Distrital de Movilidad, "Velocidad Actual en Vía" (y alternativas del catálogo).
+   - **Criterio de aceptación:** ≥ 4 semanas continuas de días hábiles, resolución ≤ 15 min, ≥ 10 tramos, longitud del tramo disponible.
+   - Si no cumple → **METR-LA** (a más tardar el 10-nov). Si METR-LA también falla → datos sintéticos (solo para pruebas).
+   - Registrar la decisión en `docs/decisiones.md`.
+3. [ ] **Crear bitácoras versionadas:**
+   - `context/eventos_atipicos.csv` con columnas `fecha,hora_ini,hora_fin,corridor_id,tipo,fuente_url,nota`.
+   - `docs/bitacora_recoleccion.md` (franjas perdidas y su causa).
+4. [ ] **Investigar parámetros de costo** y llenar `config/cost_params.yaml` (valor, rango, fuente, fecha de consulta):
+   - Salario mínimo 2026, actividades no agrícolas, departamento de Guatemala, + bonificación incentivo (MINTRAB).
+   - Ingreso laboral promedio urbano metropolitano (INE, ENEI más reciente).
+   - Precio del galón de gasolina súper/regular (MEM, precios de referencia semanales).
+   - Consumo en ralentí o congestión (galones/hora) para un vehículo de 1.5–2.0 L, con fuente.
+   - Fracciones del valor del tiempo (0.3 / 0.5 / 1.0) con referencias de guías de evaluación de proyectos.
+5. [ ] **Esqueleto del informe** en `reports/informe/` con las secciones de Peffers (plan, sección 8.3), copiando el marco de A2/A3.
+
+## Entregables
+
+- [ ] `scripts/prepare_bogota.py` y `data/external/bogota/panel.parquet` (o METR-LA en el mismo esquema).
+- [ ] Decisión sobre Bogotá registrada en `docs/decisiones.md`.
+- [ ] `context/eventos_atipicos.csv` y `docs/bitacora_recoleccion.md` creados.
+- [ ] `config/cost_params.yaml` con al menos el 50 % de los parámetros con fuente.
+- [ ] `reports/informe/` con la estructura de secciones.
+
+## Criterio de "hecho"
+
+Recolección estable (≥ 95 % de franjas desde el 5-nov), datos de práctica listos y decisión de Bogotá tomada el domingo 8-nov.

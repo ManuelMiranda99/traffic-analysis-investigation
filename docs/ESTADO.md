@@ -1,0 +1,44 @@
+# Estado del proyecto
+
+> Punto de entrada de cada sesión. Lo actualiza `/cerrar-sesion` al terminar.
+> El plan completo está en [`plan_siguientes_pasos.md`](plan_siguientes_pasos.md) y las decisiones en [`decisiones.md`](decisiones.md).
+
+**Fase actual:** F0 — Arranque
+**Próximo paso concreto:** descargar y evaluar los datos de Bogotá (F0, tarea 2). Decidir a más tardar el **domingo 8-nov**.
+**Fecha de entrega:** primeras dos semanas de diciembre 2026 (fecha exacta pendiente). Plan mínimo si es el 7-dic: ver [F6](fases/F6_redaccion_y_entrega.md).
+
+## Avance por fase
+
+| Fase | Archivo | Fechas | Estado |
+|---|---|---|---|
+| — | [Operación diaria del recolector](fases/00_operacion_diaria.md) | 4-nov → 4-dic | 🟢 En curso (recolectando) |
+| F0 | [Arranque](fases/F0_arranque.md) | 5–8 nov | 🟡 En curso |
+| F1 | [Datos y análisis exploratorio](fases/F1_datos_y_eda.md) | 9–13 nov | ⚪ Pendiente |
+| F2 | [Pipeline de modelos con Bogotá](fases/F2_pipeline_modelos_bogota.md) | 9–18 nov | ⚪ Pendiente |
+| F3 | [Fold 1: evaluación formativa](fases/F3_fold1_formativo.md) | 21–24 nov | ⚪ Pendiente |
+| F4 | [Corte y evaluación sumativa](fases/F4_corte_y_evaluacion_sumativa.md) | 27–29 nov | ⚪ Pendiente |
+| F5 | [Costo, escenarios, fuentes y demostración](fases/F5_costo_escenarios_demo.md) | 30 nov – 2 dic | ⚪ Pendiente |
+| F6 | [Redacción y entrega](fases/F6_redaccion_y_entrega.md) | 30 nov – 4 dic (buffer 11-dic) | ⚪ Pendiente |
+
+Leyenda: ⚪ pendiente · 🟡 en curso · 🟢 completa / estable · 🔴 bloqueada
+
+## Fechas que no se mueven
+
+| Fecha | Hito |
+|---|---|
+| dom 8-nov | Decisión sobre Bogotá (si no sirve → METR-LA el 10-nov) |
+| vie 13-nov | Congelar definición del retraso y periodos pico/valle |
+| lun 16-nov | Decisión SARIMA estacional vs. fallback Fourier |
+| mar 24-nov | Congelar configuración de modelos (tag `config-frozen`) |
+| vie 27-nov 20:50 | Corte de datos para el análisis |
+| mié 2-dic | Borrador completo del informe |
+| vie 4-dic 21:00 | Versión candidata; pausar Cloud Scheduler |
+
+## Bitácora de sesiones
+
+<!-- La más reciente arriba. Formato: fecha · qué se hizo · qué sigue · bloqueos -->
+
+### 2026-11-04
+- **Hecho:** recolector desplegado (Cloud Run Job + Scheduler, cada 10 min, lun-vie 05:00-20:50) con Google, TomTom y Mapbox; 5 corredores × 2 sentidos fijados; cuota diaria de Routes API (1,100); alerta por correo; repositorio privado en GitHub. Probados Mapbox (incorporado) y HERE (descartado). Plan maestro generado y dividido en fases.
+- **Sigue:** F0 — evaluar datos de Bogotá, crear bitácora de eventos atípicos, investigar parámetros de costo.
+- **Bloqueos:** ninguno.

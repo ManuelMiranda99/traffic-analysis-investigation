@@ -9,6 +9,10 @@
 > - Las variables de Mapbox (tiempo típico y congestión por segmento) pueden entrar como **features** del LightGBM y como evidencia de concordancia (sección 7).
 
 
+> **Decisiones del 2026-11-04 (posteriores al plan):** la recolección se mantiene cada 10 min (sin cambios); horizonte de 15 min por
+> interpolación (D-07); costo **por tramo de corredor** (D-08); **un solo integrante** hace todo, por lo que la sección 10 (reparto) queda sin efecto (D-09).
+> Para el trabajo diario usar `docs/ESTADO.md` y los archivos de `docs/fases/`; este documento es la referencia detallada.
+
 ## 0. Lo que encontré en el repositorio y por qué cambia el plan
 
 - **Recolector (`src/traffic_gt/collector.py`, `providers.py`).** Guarda `duration_s`, `static_duration_s` y `distance_m` de Google. De TomTom guarda además `historic_duration_s` y `traffic_delay_s`. No hay código de análisis todavía. `.gitignore` excluye `data/`, así que las bitácoras manuales deben vivir en una carpeta versionada (propongo `context/`).

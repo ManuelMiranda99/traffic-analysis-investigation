@@ -28,7 +28,7 @@ zona y horario, en la Ciudad de Guatemala, y cómo puede traducirse ese retraso 
 | TomTom | No (retraso siempre 0) | Flujo libre independiente |
 | HERE | No | Descartado |
 
-Plan de modelos y entregables: [`docs/plan_siguientes_pasos.md`](docs/plan_siguientes_pasos.md).
+Seguimiento del trabajo: [`docs/ESTADO.md`](docs/ESTADO.md) (estado actual) y [`docs/fases/`](docs/fases/) (una fase por archivo). Plan detallado: [`docs/plan_siguientes_pasos.md`](docs/plan_siguientes_pasos.md). En Claude Code: `/continuar` al empezar y `/cerrar-sesion` al terminar.
 
 ### Corredores
 
