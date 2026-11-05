@@ -4,7 +4,7 @@
 > El plan completo está en [`plan_siguientes_pasos.md`](plan_siguientes_pasos.md) y las decisiones en [`decisiones.md`](decisiones.md).
 
 **Fase actual:** F0 — Arranque
-**Próximo paso concreto:** investigar parámetros de costo y llenar `config/cost_params.yaml` (F0, tarea 4); luego `scripts/prepare_bogota.py` y `scripts/prepare_pems_bay.py`. Cada mañana: `/eventos-atipicos` del día hábil anterior.
+**Próximo paso concreto:** esqueleto del informe en `reports/informe/` (F0, tarea 5); luego `scripts/prepare_bogota.py` y `scripts/prepare_pems_bay.py`. Cada mañana: `/eventos-atipicos` del día hábil anterior.
 **Fecha de entrega:** primeras dos semanas de diciembre 2026 (fecha exacta pendiente). Plan mínimo si es el 7-dic: ver [F6](fases/F6_redaccion_y_entrega.md).
 
 ## Avance por fase

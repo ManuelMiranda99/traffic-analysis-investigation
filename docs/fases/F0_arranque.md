@@ -15,7 +15,7 @@
 3. [x] **Crear bitácoras versionadas:** (+ skill `/eventos-atipicos` y `context/dias_revisados.csv`)
    - `context/eventos_atipicos.csv` con columnas `fecha,hora_ini,hora_fin,corridor_id,tipo,fuente_url,nota`.
    - `docs/bitacora_recoleccion.md` (franjas perdidas y su causa).
-4. [ ] **Investigar parámetros de costo** y llenar `config/cost_params.yaml` (valor, rango, fuente, fecha de consulta):
+4. [x] **Investigar parámetros de costo** y llenar `config/cost_params.yaml` (valor, rango, fuente, fecha de consulta):
    - Salario mínimo 2026, actividades no agrícolas, departamento de Guatemala, + bonificación incentivo (MINTRAB).
    - Ingreso laboral promedio urbano metropolitano (INE, ENEI más reciente).
    - Precio del galón de gasolina súper/regular (MEM, precios de referencia semanales).
@@ -28,7 +28,7 @@
 - [ ] `scripts/prepare_bogota.py` → `data/external/bogota/panel.parquet` y `scripts/prepare_pems_bay.py` → `data/external/pems_bay/panel.parquet`, ambos con el esquema de Guatemala (borrador ya existe en `data/external/bogota/processed/panel_10rutas.parquet`).
 - [x] Decisión sobre Bogotá registrada en `docs/decisiones.md` (D-11).
 - [x] `context/eventos_atipicos.csv` y `docs/bitacora_recoleccion.md` creados.
-- [ ] `config/cost_params.yaml` con al menos el 50 % de los parámetros con fuente.
+- [x] `config/cost_params.yaml` con al menos el 50 % de los parámetros con fuente (100 %; 3 marcados como `pendiente` de verificar en fuente primaria).
 - [ ] `reports/informe/` con la estructura de secciones.
 
 ## Criterio de "hecho"

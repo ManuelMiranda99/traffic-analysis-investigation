@@ -1,0 +1,98 @@
+# Parámetros del método de costo (F0, tarea 4; plan maestro sección 6).
+# Cada parámetro: valor base, rango para sensibilidad, unidad, fuente, URL, fecha de consulta y notas.
+# El costo se reporta POR TRAMO DE CORREDOR (D-08), con 1 persona por vehículo (P15).
+#
+# Fórmulas (plan, 6.1):
+#   H_viaje = max(0, retraso_predicho_min) / 60                       [horas]
+#   H_dia   = H(entrada, hora_salida_mañana) + H(salida, hora_salida_tarde)
+#   H_mes   = H_dia * dias_habiles_mes
+#   VTT     = fraccion_valor_tiempo * salario_hora                    [Q/h]
+#   C_tiempo      = H * VTT / ocupacion
+#   C_combustible = H * consumo_congestion_gal_h * precio_galon
+#   C_total = C_tiempo + C_combustible
+
+consultado: "2026-11-04"
+moneda: GTQ
+
+salario:
+  minimo_ce1_no_agricola:
+    descripcion: >-
+      Salario mínimo 2026, actividades no agrícolas, circunscripción económica 1
+      (departamento de Guatemala). Acuerdo Gubernativo 256-2025, vigente desde 2026-01-01.
+    diario_q: 131.58
+    mensual_q: 4002.28
+    bonificacion_incentivo_q: 250.00   # Decreto 37-2001
+    mensual_total_q: 4252.28
+    fuente: "Acuerdo Gubernativo 256-2025 (MINTRAB), vía AGN y boletín IIES-USAC feb-2026"
+    url:
+      - "https://agn.gt/asi-quedan-los-montos-del-salario-minimo-para-el-2026/"
+      - "https://iies.usac.edu.gt/wp-content/uploads/2026/03/Boletin-Economia-al-dia-No.-2-febrero-2026.pdf"
+    pendiente: "Confirmar contra el texto publicado en el Diario de Centro America (22-dic-2025)."
+
+  ingreso_promedio_urbano_metropolitano:
+    descripcion: >-
+      Ingreso laboral promedio mensual de la población ocupada, dominio urbano metropolitano, 2025.
+      Incluye informalidad, por eso es menor que el mínimo + bonificación.
+    mensual_q: 3901.00
+    fuente: "INE, ENEI/ENEIC 2025 (T2), citado en boletín IIES-USAC 'Economía al día' No. 2, feb-2026"
+    url: "https://iies.usac.edu.gt/wp-content/uploads/2026/03/Boletin-Economia-al-dia-No.-2-febrero-2026.pdf"
+    pendiente: "Verificar en la publicación oficial del INE (fuente secundaria)."
+
+  horas_trabajadas_mes:
+    valor: 190.67          # 44 h/semana * 52 / 12
+    rango: [173.33, 208.0] # 40 h/sem y 48 h/sem (jornada diurna máxima, Código de Trabajo art. 116)
+    nota: >-
+      salario_hora = ingreso_mensual_total / horas_trabajadas_mes. Alternativa legal:
+      salario diario / 8 = Q16.45 (el mensual incluye días de descanso pagados); se reporta como sensibilidad.
+
+  # Valores derivados (base) para referencia rápida:
+  salario_hora_base_q:
+    minimo_mas_bonificacion: 22.30   # 4252.28 / 190.67
+    promedio_enei_metropolitano: 20.46  # 3901 / 190.67
+
+valor_del_tiempo:
+  fraccion:
+    valores: [0.3, 0.5, 1.0]
+    base: 0.5
+    fuente:
+      - "Waters II (1996), revisión de 56 estudios: VTTS ~30-50 % del salario (University of Sydney / ITLS)"
+      - "US DOT, Revised Departmental Guidance on Valuation of Travel Time (2016): viaje local personal = 50 %, de negocios = 100 %"
+    url:
+      - "https://ses.library.usyd.edu.au/handle/2123/19169"
+      - "https://www.transportation.gov/sites/dot.gov/files/docs/Revised%20Departmental%20Guidance%20on%20Valuation%20of%20Travel%20Time%20in%20Economic%20Analysis%20-%20September%202016.pdf"
+    nota: "1.0 es la cota superior (tiempo valorado como tiempo de trabajo). Matriz de escenarios = 2 bases salariales x 3 fracciones."
+
+combustible:
+  precio_galon_q:
+    base: 30.69            # gasolina regular, precio de referencia MEM, 2-nov-2026
+    rango: [30.69, 35.64]  # regular 2-nov a superior 11-oct (capital, autoservicio)
+    alternativas:
+      superior_2026_11_02: 33.19
+      regular_2026_10_26_metropolitana: 32.07
+      superior_2026_10_26_metropolitana: 34.49
+    fuente: "MEM, precios de referencia semanales (vía La Hora 2-nov-2026 y Gobierno de Guatemala)"
+    url:
+      - "https://lahora.gt/lh-economia/jveliz/2026/11/02/combustibles-bajan-de-precio-en-guatemala-mientras-factura-petrolera-alcanza-los-usd-4-mil-850-millones/"
+      - "https://guatemala.gob.gt/precios-de-los-combustibles-registran-leves-variaciones-a-la-baja/"
+      - "https://mem.gob.gt/que-hacemos/hidrocarburos/comercializacion-downstream/precios-combustible-nacionales/"
+    pendiente: "Al corte (27-nov), reemplazar la base por el PROMEDIO de los precios de referencia de la capital del 4 al 27-nov."
+
+  consumo_congestion_gal_h:
+    base: 0.24             # motor 1.5 L, ~0.16 gal/h por litro de cilindrada, sin accesorios
+    rango: [0.16, 0.32]    # compacto 2.0 L medido (0.16) a 2.0 L regla lineal (0.32)
+    fuente: "Argonne National Laboratory, Idling Worksheet (Light-Duty), ~0.16 gal/h por litro de cilindrada"
+    url: "https://webarchive.library.unt.edu/web/20130218071111/http://www.transportation.anl.gov/pdfs/idling_worksheet_light-duty.pdf"
+    nota: >-
+      Método A (principal): el tiempo de retraso se valora con consumo en ralentí. Es conservador:
+      el tráfico de arranque y frenado consume más que el ralentí puro. Con aire acondicionado el consumo sube.
+
+viaje:
+  ocupacion_personas_vehiculo: 1   # supuesto declarado (P15)
+  dias_habiles_mes:
+    base: 21
+    rango: [20, 22]
+  viajes_por_dia: 2                # entrada (mañana) + salida (tarde) por el mismo corredor
+  trabajador_referencia:
+    nota: "Para la demostración y el tornado (plan 6.3)."
+    hora_entrada_salida: "07:00"
+    hora_salida_regreso: "17:30"
