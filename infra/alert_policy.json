@@ -1,0 +1,11 @@
+{
+  "displayName": "Recolector de tráfico: errores",
+  "documentation": {"content": "El job traffic-collector registró un error (fallo de API, llave inválida o ejecución fallida). Revisar con: uv run python scripts/status.py", "mimeType": "text/markdown"},
+  "combiner": "OR",
+  "conditions": [{
+    "displayName": "Log con severidad ERROR en traffic-collector",
+    "conditionMatchedLog": {"filter": "resource.type=\"cloud_run_job\" AND resource.labels.job_name=\"traffic-collector\" AND severity>=ERROR"}
+  }],
+  "alertStrategy": {"notificationRateLimit": {"period": "3600s"}, "autoClose": "86400s"},
+  "notificationChannels": ["projects/investigacion-ciencia-de-datos/notificationChannels/18174145099278383010"]
+}

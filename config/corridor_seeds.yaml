@@ -1,0 +1,28 @@
+# Semillas para construir los corredores (scripts/build_corridors.py).
+# "entrada" = hacia el centro (pico de la mañana); "salida" = hacia la periferia.
+# Solo se define la entrada; la salida se construye invirtiendo la geometría.
+# `via` = puntos intermedios opcionales para forzar la calle correcta.
+# `salida_trim_end_m` = recorta el final de la salida (p. ej. para evitar un retorno).
+corridors:
+  - id: c1_roosevelt
+    name: Calzada Roosevelt (Mixco - Trébol)
+    origin: [14.63425, -90.58359]
+    destination: [14.61290, -90.53546]
+  - id: c2_ces
+    name: Carretera a El Salvador (Condado Concepción km 15.5 - Obelisco)
+    origin: [14.55292, -90.45442]
+    destination: [14.59456, -90.51771]
+  - id: c3_aguilar_batres
+    name: Calzada Aguilar Batres (Puente Villa Lobos - Trébol)
+    origin: [14.55380, -90.57728]
+    destination: [14.61258, -90.53461]
+  - id: c4_petapa
+    name: Avenida Petapa (Villa Hermosa - zona 12)
+    origin: [14.52174, -90.54144]
+    via: [[14.57825, -90.54628]]
+    destination: [14.59600, -90.54400]
+  - id: c5_ca9_norte
+    name: CA-9 Norte / Ruta al Atlántico (km 13 - Puente Belice)
+    origin: [14.68305, -90.41203]
+    destination: [14.64952, -90.48843]
+    salida_trim_end_m: 1600  # el km 13 queda del lado de entrada; evita el retorno final
