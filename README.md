@@ -10,17 +10,25 @@ zona y horario, en la Ciudad de Guatemala, y cómo puede traducirse ese retraso 
 
 | Elemento | Valor |
 |---|---|
-| Fuentes | Google Routes API (`TRAFFIC_AWARE`) y TomTom Routing API (ver nota) |
+| Fuentes | Google Routes API (`TRAFFIC_AWARE`, fuente principal), Mapbox Directions (`driving-traffic`, desde 2026-11-04 20:50) y TomTom Routing API (solo flujo libre) |
 | Corredores | 5 corredores × 2 sentidos = 10 rutas (`config/corridors.json`) |
 | Frecuencia | Cada 10 min, lunes a viernes, 05:00–20:50 hora de Guatemala (96 franjas/día) |
 | Infraestructura | Cloud Scheduler → Cloud Run Job `traffic-collector` → `gs://investigacion-ciencia-de-datos-traffic-raw/raw/` |
 | Proyecto GCP | `investigacion-ciencia-de-datos` (región `us-central1`) |
-| Llaves | Secret Manager: `google-maps-api-key`, `tomtom-api-key` (nunca en el repositorio) |
+| Llaves | Secret Manager: `google-maps-api-key`, `tomtom-api-key`, `mapbox-access-token` (nunca en el repositorio) |
 | Control de gasto | Cuota de Routes API: 1,100 solicitudes/día; Route Matrix: 0 |
 | Alertas | Correo si el job registra cualquier error (`infra/alert_policy.json`) |
 
-**Nota sobre TomTom:** TomTom no ofrece tráfico en tiempo real para Guatemala (solo cálculo de rutas), por lo que
-sus tiempos son de flujo libre y su retraso es siempre 0. Ver la sección de decisiones pendientes en el informe.
+**Cobertura de tráfico por proveedor (probado el 2026-11-04):**
+
+| Proveedor | Tráfico en vivo en Guatemala | Qué se guarda |
+|---|---|---|
+| Google | Sí | `duration_s` (con tráfico), `static_duration_s` (flujo libre) |
+| Mapbox | Sí, con menor intensidad que Google | `duration_s`, `typical_duration_s`, `congestion_known_share`, `congestion_mean`, `congestion_high_share`. No da flujo libre |
+| TomTom | No (retraso siempre 0) | Flujo libre independiente |
+| HERE | No | Descartado |
+
+Plan de modelos y entregables: [`docs/plan_siguientes_pasos.md`](docs/plan_siguientes_pasos.md).
 
 ### Corredores
 
@@ -61,8 +69,8 @@ Redesplegar después de cambiar código:
 ```bash
 gcloud run jobs deploy traffic-collector --source . --region=us-central1 \
   --service-account=traffic-collector@investigacion-ciencia-de-datos.iam.gserviceaccount.com \
-  --set-secrets=GOOGLE_MAPS_API_KEY=google-maps-api-key:latest,TOMTOM_API_KEY=tomtom-api-key:latest \
-  "--set-env-vars=^@^OUTPUT_BUCKET=investigacion-ciencia-de-datos-traffic-raw@PROVIDERS=google,tomtom" \
+  --set-secrets=GOOGLE_MAPS_API_KEY=google-maps-api-key:latest,TOMTOM_API_KEY=tomtom-api-key:latest,MAPBOX_ACCESS_TOKEN=mapbox-access-token:latest \
+  "--set-env-vars=^@^OUTPUT_BUCKET=investigacion-ciencia-de-datos-traffic-raw@PROVIDERS=google,tomtom,mapbox" \
   --tasks=1 --max-retries=0 --task-timeout=300s --cpu=1 --memory=512Mi
 ```
 
