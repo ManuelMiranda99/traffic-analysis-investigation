@@ -7,7 +7,7 @@
 ## Tareas
 
 1. [x] Probar Mapbox y HERE → Mapbox incorporado, HERE descartado (D-05, D-06).
-2. [x] **Evaluar datos de Bogotá** — cumple (D-11). Bitcarrier oct–nov 2022 + PEMS-BAY como gemelo estructural. Falta pasar la lógica a `scripts/prepare_bogota.py` y `scripts/prepare_pems_bay.py` (scripts de evaluación en `scripts/external_eval/`) (`scripts/prepare_bogota.py`).
+2. [x] **Evaluar datos de Bogotá** — cumple (D-11). Bitcarrier oct–nov 2022 + PEMS-BAY como gemelo estructural. Falta pasar la lógica a `scripts/prepare_bogota.py` y `scripts/prepare_pems_bay.py` (scripts de evaluación en `scripts/external_eval/`).
    - Fuente: datos abiertos de Bogotá, Secretaría Distrital de Movilidad, "Velocidad Actual en Vía" (y alternativas del catálogo).
    - **Criterio de aceptación:** ≥ 4 semanas continuas de días hábiles, resolución ≤ 15 min, ≥ 10 tramos, longitud del tramo disponible.
    - Si no cumple → **METR-LA** (a más tardar el 10-nov). Si METR-LA también falla → datos sintéticos (solo para pruebas).
