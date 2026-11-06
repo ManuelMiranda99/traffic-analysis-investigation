@@ -14,6 +14,7 @@
 6. [ ] Opcional (anexo): Diebold-Mariano, redactado como medida descriptiva, sin H₀/H₁.
 7. [ ] Sección de asociación (alcance correlacional) **sin lenguaje causal**: medianas por dow y franja, día de pago, Black Friday.
 8. [ ] Regenerar figuras del análisis exploratorio con el corte final.
+9. [ ] **Parámetros de costo (D-12, D-13):** reemplazar el precio del galón por el promedio de los precios de referencia MEM del 4 al 27-nov. Si hay tiempo, confirmar el salario mínimo (Diario de Centro América) y la ENEI (INE); si no, se quedan los valores provisionales y se declaran como fuente secundaria en el Anexo D. Cambiar `estado: provisional` en `config/cost_params.yaml`.
 
 ## Entregables
 

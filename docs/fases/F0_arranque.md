@@ -21,15 +21,15 @@
    - Precio del galón de gasolina súper/regular (MEM, precios de referencia semanales).
    - Consumo en ralentí o congestión (galones/hora) para un vehículo de 1.5–2.0 L, con fuente.
    - Fracciones del valor del tiempo (0.3 / 0.5 / 1.0) con referencias de guías de evaluación de proyectos.
-5. [ ] **Esqueleto del informe** en `reports/informe/` con las secciones de Peffers (plan, sección 8.3), copiando el marco de A2/A3.
+5. [x] **Esqueleto del informe** en `reports/informe/` con las secciones de Peffers (plan, sección 8.3), copiando el marco de A2/A3. → `reports/informe/` (un archivo por capítulo; caps. 1–4 con el texto de A2/A3).
 
 ## Entregables
 
-- [ ] `scripts/prepare_bogota.py` → `data/external/bogota/panel.parquet` y `scripts/prepare_pems_bay.py` → `data/external/pems_bay/panel.parquet`, ambos con el esquema de Guatemala (borrador ya existe en `data/external/bogota/processed/panel_10rutas.parquet`).
+- [x] `scripts/prepare_bogota.py` → `data/external/bogota/panel.parquet` y `scripts/prepare_pems_bay.py` → `data/external/pems_bay/panel.parquet`, ambos con el esquema de Guatemala Esquema común en `src/traffic_gt/analysis/panel.py` (D-13). Bogotá: 25,600 filas (40 días × 64 franjas × 10 rutas, 98.6 % completo). PEMS-BAY: 120,960 filas (126 días × 96 × 10, sin huecos).
 - [x] Decisión sobre Bogotá registrada en `docs/decisiones.md` (D-11).
 - [x] `context/eventos_atipicos.csv` y `docs/bitacora_recoleccion.md` creados.
 - [x] `config/cost_params.yaml` con al menos el 50 % de los parámetros con fuente (100 %; 3 marcados como `pendiente` de verificar en fuente primaria).
-- [ ] `reports/informe/` con la estructura de secciones.
+- [x] `reports/informe/` con la estructura de secciones.
 
 ## Criterio de "hecho"
 

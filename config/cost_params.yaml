@@ -13,6 +13,10 @@
 
 consultado: "2026-11-04"
 moneda: GTQ
+# Estado: VALORES PROVISIONALES EN USO (decisión del 5-nov). Los campos `verificar` indican qué
+# confirmar en fuente primaria antes del corte (27-nov); si no se confirma, se usan estos valores
+# y se declara en el Anexo D como fuente secundaria.
+estado: provisional
 
 salario:
   minimo_ce1_no_agricola:
@@ -27,7 +31,7 @@ salario:
     url:
       - "https://agn.gt/asi-quedan-los-montos-del-salario-minimo-para-el-2026/"
       - "https://iies.usac.edu.gt/wp-content/uploads/2026/03/Boletin-Economia-al-dia-No.-2-febrero-2026.pdf"
-    pendiente: "Confirmar contra el texto publicado en el Diario de Centro America (22-dic-2025)."
+    verificar: "Confirmar contra el texto publicado en el Diario de Centro America (22-dic-2025)."
 
   ingreso_promedio_urbano_metropolitano:
     descripcion: >-
@@ -36,7 +40,7 @@ salario:
     mensual_q: 3901.00
     fuente: "INE, ENEI/ENEIC 2025 (T2), citado en boletín IIES-USAC 'Economía al día' No. 2, feb-2026"
     url: "https://iies.usac.edu.gt/wp-content/uploads/2026/03/Boletin-Economia-al-dia-No.-2-febrero-2026.pdf"
-    pendiente: "Verificar en la publicación oficial del INE (fuente secundaria)."
+    verificar: "Verificar en la publicación oficial del INE (fuente secundaria)."
 
   horas_trabajadas_mes:
     valor: 190.67          # 44 h/semana * 52 / 12
@@ -75,7 +79,7 @@ combustible:
       - "https://lahora.gt/lh-economia/jveliz/2026/11/02/combustibles-bajan-de-precio-en-guatemala-mientras-factura-petrolera-alcanza-los-usd-4-mil-850-millones/"
       - "https://guatemala.gob.gt/precios-de-los-combustibles-registran-leves-variaciones-a-la-baja/"
       - "https://mem.gob.gt/que-hacemos/hidrocarburos/comercializacion-downstream/precios-combustible-nacionales/"
-    pendiente: "Al corte (27-nov), reemplazar la base por el PROMEDIO de los precios de referencia de la capital del 4 al 27-nov."
+    verificar: "Al corte (27-nov), reemplazar la base por el PROMEDIO de los precios de referencia de la capital del 4 al 27-nov."
 
   consumo_congestion_gal_h:
     base: 0.24             # motor 1.5 L, ~0.16 gal/h por litro de cilindrada, sin accesorios

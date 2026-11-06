@@ -3,8 +3,8 @@
 > Punto de entrada de cada sesión. Lo actualiza `/cerrar-sesion` al terminar.
 > El plan completo está en [`plan_siguientes_pasos.md`](plan_siguientes_pasos.md) y las decisiones en [`decisiones.md`](decisiones.md).
 
-**Fase actual:** F0 — Arranque
-**Próximo paso concreto:** esqueleto del informe en `reports/informe/` (F0, tarea 5); luego `scripts/prepare_bogota.py` y `scripts/prepare_pems_bay.py`. Cada mañana: `/eventos-atipicos` del día hábil anterior.
+**Fase actual:** F1 — Datos y EDA (en paralelo con F2)
+**Próximo paso concreto:** F1 tarea 1, `src/traffic_gt/analysis/dataset.py` (malla de Guatemala con el esquema común y banderas de QC) y F2 tarea 1, `analysis/splits.py` probado con Bogotá. Hoy (vie 6-nov por la mañana): `/eventos-atipicos` del 4 y 5-nov.
 **Fecha de entrega:** primeras dos semanas de diciembre 2026 (fecha exacta pendiente). Plan mínimo si es el 7-dic: ver [F6](fases/F6_redaccion_y_entrega.md).
 
 ## Avance por fase
@@ -12,8 +12,8 @@
 | Fase | Archivo | Fechas | Estado |
 |---|---|---|---|
 | — | [Operación diaria del recolector](fases/00_operacion_diaria.md) | 4-nov → 4-dic | 🟢 En curso (recolectando) |
-| F0 | [Arranque](fases/F0_arranque.md) | 5–8 nov | 🟡 En curso |
-| F1 | [Datos y análisis exploratorio](fases/F1_datos_y_eda.md) | 9–13 nov | ⚪ Pendiente |
+| F0 | [Arranque](fases/F0_arranque.md) | 5–8 nov | 🟢 Completa (5-nov) |
+| F1 | [Datos y análisis exploratorio](fases/F1_datos_y_eda.md) | 9–13 nov | 🟡 Siguiente |
 | F2 | [Pipeline de modelos con Bogotá](fases/F2_pipeline_modelos_bogota.md) | 9–18 nov | ⚪ Pendiente |
 | F3 | [Fold 1: evaluación formativa](fases/F3_fold1_formativo.md) | 21–24 nov | ⚪ Pendiente |
 | F4 | [Corte y evaluación sumativa](fases/F4_corte_y_evaluacion_sumativa.md) | 27–29 nov | ⚪ Pendiente |
@@ -37,6 +37,11 @@ Leyenda: ⚪ pendiente · 🟡 en curso · 🟢 completa / estable · 🔴 bloqu
 ## Bitácora de sesiones
 
 <!-- La más reciente arriba. Formato: fecha · qué se hizo · qué sigue · bloqueos -->
+
+### 2026-11-05
+- **Hecho:** F0 completa. Parámetros de costo con fuentes (D-12), usados como provisionales (D-13; verificación en F4). Esqueleto del informe en `reports/informe/` (caps. 1–4 con texto de A2/A3, referencias APA). Esquema común del panel (`analysis/panel.py`) y paneles de práctica de Bogotá (25,600 filas) y PEMS-BAY (120,960 filas). 6 pruebas pasando.
+- **Sigue:** F1 `dataset.py` y F2 `splits.py`; eventos atípicos del 4 y 5-nov.
+- **Bloqueos:** ninguno.
 
 ### 2026-11-04 (2.ª sesión)
 - **Hecho:** evaluados los datasets de práctica con 2 agentes → Bogotá Bitcarrier cumple (10 rutas, 98.6 %) y PEMS-BAY como gemelo estructural de 10 min (D-11); skill `/eventos-atipicos` creada y probada (sin eventos el 4-nov; noticias del mismo día aún no indexadas); bitácoras `context/` y `docs/bitacora_recoleccion.md` creadas.

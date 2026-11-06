@@ -6,7 +6,7 @@
 
 ## Tareas
 
-1. [ ] **`src/traffic_gt/analysis/dataset.py`:** malla completa días hábiles × 96 franjas × 10 rutas × proveedor, con NaN explícitos y `qc_missing_reason` (`job_no_corrio`, `request_failed`).
+1. [ ] **`src/traffic_gt/analysis/dataset.py`:** malla completa días hábiles × 96 franjas × 10 rutas × proveedor, con NaN explícitos y `qc_missing_reason` (`job_no_corrio`, `request_failed`). **Debe cumplir el esquema común** (`traffic_gt.analysis.panel`: `PANEL_COLUMNS`, `slot_grid`, `validate_panel`; D-13), con columnas extra para proveedor y banderas de QC.
    - Banderas: `qc_route_drift` (distancia > 3 % de la mediana), `qc_outlier` (duración > 3× flujo libre o > p99.5), puntualidad (> 3 min de atraso).
    - Variables de retraso: **D1** `duration_s − static_duration_s` (principal, Google); **D2** `duration_s − p05` (calculado solo con entrenamiento); **D3** Google contra flujo libre de TomTom; **TTI** `duration_s / static_duration_s`. Mapbox: `duration_s − typical_duration_s`.
 2. [ ] **`src/traffic_gt/analysis/context.py` + `scripts/build_context.py`:** `context/calendario.csv` (dow, día de pago, Black Friday, feriado = 0, vacaciones escolares = 1) y `context/lluvia_horaria.parquet` (Open-Meteo, 5 puntos, uno por corredor).

@@ -2,7 +2,7 @@
 
 **Objetivo:** construir y probar de punta a punta los tres modelos, la validación cronológica y las métricas usando Bogotá (o METR-LA), para que con los datos de Guatemala solo haya que "darle play".
 **Depende de:** F0 (datos de Bogotá listos). En paralelo con F1.
-**Datasets de práctica (D-11):** Bogotá Bitcarrier (15 min, realista, huecos reales) y PEMS-BAY (10 min / 96 franjas, gemelo estructural de Guatemala). **Parametrizar `freq` y `season_length`**: el mismo código debe correr con 15 min (Bogotá; horizontes 15/30/60) y 10 min (PEMS-BAY y Guatemala; horizontes 10/15/20/30/60).
+**Datasets de práctica (D-11):** Bogotá Bitcarrier (15 min, realista, huecos reales) y PEMS-BAY (10 min / 96 franjas, gemelo estructural de Guatemala). **Parametrizar `freq` y `season_length`**: el mismo código debe correr con 15 min (Bogotá; horizontes 15/30/60) y 10 min (PEMS-BAY y Guatemala; horizontes 10/15/20/30/60). Paneles listos: `data/external/bogota/panel.parquet` y `data/external/pems_bay/panel.parquet` (esquema común, D-13). PEMS-BAY no tiene huecos (viene imputado): los huecos se prueban con Bogotá.
 **Plan maestro:** secciones 4.1–4.7 y 5; promesas P4–P8.
 
 ## Tareas
