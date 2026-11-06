@@ -13,7 +13,7 @@
 
 **D-05 (2026-11-04) — HERE descartado.** Sin tráfico en Guatemala (duración = base = típica; Traffic Flow/Incidents v7 vacíos).
 
-**D-06 (2026-11-04) — Mapbox `driving-traffic` incorporado desde 2026-11-04 20:50.** Tiene datos de congestión en Guatemala (40–97 % de segmentos con dato), pero ve menos congestión que Google y no expone flujo libre. Uso: concordancia entre fuentes y features adicionales (tiempo típico, congestión por segmento). Serie más corta que Google por un día.
+**D-06 (2026-11-04) — Mapbox `driving-traffic` incorporado desde 2026-11-04 20:30** *(corregido el 6-nov: decía 20:50; la primera consulta en los datos es de las 20:30)*. Tiene datos de congestión en Guatemala (40–97 % de segmentos con dato), pero ve menos congestión que Google y no expone flujo libre. Uso: concordancia entre fuentes y features adicionales (tiempo típico, congestión por segmento). Serie más corta que Google por un día.
 
 **D-07 (2026-11-04) — Horizonte de 15 min por interpolación.** Como la serie es cada 10 min, se reportan horizontes nativos 10/20/30/60 min y el de 15 min se define como el promedio del retraso observado a +10 y +20 min (y la media de los pronósticos a 1 y 2 pasos para SARIMA). Se declara como desviación metodológica menor.
 
@@ -39,3 +39,15 @@
 - *SARIMA(1,0,1)(0,1,1)ₛ:* en PEMS-BAY (s = 96, 9–13 días de entrenamiento, como Guatemala) el ajuste tarda ≤ 48 s por ruta (media 24 s) y converge en las 10 rutas → **evidencia para mantener SARIMA estacional** (criterio: > 5 min o sin convergencia → Fourier). La decisión formal sigue fijada para el 16-nov, ya con datos de Guatemala. Los pronósticos multi-origen se calculan desde el estado filtrado con parámetros fijos (verificado contra `forecast` de statsmodels: idénticos).
 - *LightGBM:* la variable "perfil HA de la franja objetivo" se calcula, en las filas de entrenamiento, excluyendo el propio día (leave-one-day-out). Sin esto, con 1–2 semanas el perfil contiene al objetivo y el modelo empeora fuera de muestra (skill a 15 min en Bogotá: 0.17 → 0.59).
 - *Referencias:* además de HA (ruta × dow × hora, línea base oficial prometida), se reportan HA-franja, HA-pool, persistencia y naive estacional. En los datos de práctica la persistencia es fuerte a 10–15 min y el HA-pool supera al HA por dow con pocas semanas.
+
+**D-15 (2026-11-06) — Panel de Guatemala (`dataset.py`): las banderas de QC no eliminan datos.**
+- `qc_outlier` (duración > 3 × flujo libre o > p99.5 de la ruta) se usa **solo como señal de revisión**. El 5-nov marcó 57 franjas de Google que son congestión real (CES hasta 4.5 × flujo libre, +72 min a las 17:10); quitarlas borraría justo el fenómeno que se estudia. Los modelos y el costo usan todos los valores; las franjas marcadas se revisan contra la bitácora de eventos y se reportan en la tabla T2.
+- Motivo de hueco adicional `antes_del_inicio` para las franjas previas a la primera consulta de cada proveedor (4-nov antes de 18:50; Mapbox antes de 20:30). No cuenta contra la completitud.
+- `qc_route_drift` sí se usa para filtrar la comparación entre fuentes: Mapbox se desvía de la geometría fijada (CES 17–27 km frente a ~13 km; Petapa), 118 franjas el 5-nov. Google y TomTom no presentaron deriva.
+
+**D-16 (2026-11-06) — Contexto (`context.py`): lluvia de Open-Meteo con la celda más cercana y ERA5 explícito.**
+- Un punto por corredor (centroide de los puntos de apoyo de ambos sentidos), `cell_selection=nearest`: la opción por defecto elegía celdas con elevación parecida hasta ~7 km lejos del corredor. La grilla es de ~9 km, así que C3 y C4 comparten celda.
+- Contraste con el archivo de Open-Meteo pidiendo `models=era5`: sin fijar el modelo, el archivo devuelve el mismo pronóstico para los días recientes (correlación 1, contraste inválido). ERA5 llega con ~6 días de rezago y una grilla de 0.25°.
+- Para cada franja t se usa la lluvia de la última hora completa ≤ t (Open-Meteo reporta en H la lluvia de H−1 a H); no se guardan horas futuras.
+- Calendario: días de pago 13-nov (el 15 cae domingo) y 30-nov; Black Friday 27-nov; sin feriados; vacaciones escolares = 1 todo el periodo.
+

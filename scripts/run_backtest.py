@@ -5,6 +5,7 @@ Ejemplos:
   uv run python scripts/run_backtest.py --dataset pems_bay --fold 1 2 --models ha persistencia sarima gbm
   uv run python scripts/run_backtest.py --dataset bogota --train-weeks 1      # curva de aprendizaje
   uv run python scripts/run_backtest.py --dataset guatemala --fold 1          # F3 (formativo)
+  uv run python scripts/run_backtest.py --dataset guatemala --smoke          # prueba con el último día
 
 Salidas en data/backtests/<dataset>/<etiqueta>/: predictions.parquet, metrics.csv (modelo × horizonte),
 metrics_route.csv, metrics_period.csv y run_info.json (tiempos de ajuste, parámetros).
@@ -19,6 +20,7 @@ import time
 import warnings
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 
 from traffic_gt.analysis.evaluate import forecast_table, metrics, summary_table
@@ -26,6 +28,7 @@ from traffic_gt.analysis.models import MODEL_NAMES, get_model
 from traffic_gt.analysis.panel import validate_panel
 from traffic_gt.analysis.splits import (
     DEFAULT_HORIZONS,
+    Fold,
     SeriesMatrix,
     guatemala_folds,
     valid_horizons,
@@ -59,17 +62,28 @@ def main() -> None:
     ap.add_argument("--train-weeks", type=int, help="limitar el entrenamiento a las últimas N semanas")
     ap.add_argument("--n-boot", type=int, default=1000)
     ap.add_argument("--tag", default="", help="sufijo para la carpeta de salida")
+    ap.add_argument("--smoke", action="store_true",
+                    help="prueba de punta a punta: entrena con todos los días menos el último y prueba con el último")
     a = ap.parse_args()
 
     M = load(a.dataset)
     horizons = valid_horizons(a.horizons or DEFAULT_HORIZONS[M.freq_min], M.freq_min)
-    folds = guatemala_folds(M.days) if a.dataset == "guatemala" else weekly_folds(M.days, train_weeks=a.train_weeks)
+    if a.smoke:
+        n = len(M.days)
+        folds = [Fold("smoke", np.arange(n - 1), np.array([n - 1]))]
+        folds[0].check()
+    elif a.dataset == "guatemala":
+        folds = guatemala_folds(M.days)
+    else:
+        folds = weekly_folds(M.days, train_weeks=a.train_weeks)
+    if not folds:
+        raise SystemExit("No hay días de prueba para los folds pedidos (¿usar --smoke?)")
     if a.train_weeks and a.dataset != "guatemala":
         folds = [f for f in folds if len(f.train) >= 5 * a.train_weeks - 1]  # solo folds con N semanas completas
     wanted = a.fold or [1, 2]
     folds = [folds[i - 1] for i in wanted if i - 1 < len(folds)]
 
-    label = f"tw{a.train_weeks}" if a.train_weeks else "expanding"
+    label = "smoke" if a.smoke else (f"tw{a.train_weeks}" if a.train_weeks else "expanding")
     out = ROOT / "data/backtests" / a.dataset / (label + (f"_{a.tag}" if a.tag else ""))
     out.mkdir(parents=True, exist_ok=True)
     print(f"{a.dataset}: {len(M.routes)} rutas, {len(M.days)} días, {M.freq_min} min | horizontes {horizons}")
