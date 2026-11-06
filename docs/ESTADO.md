@@ -40,7 +40,7 @@ Leyenda: ⚪ pendiente · 🟡 en curso · 🟢 completa / estable · 🔴 bloqu
 
 ### 2026-11-05 (2.ª sesión)
 - **Hecho:** F2 casi completa. `splits.py` (folds semanales y de Guatemala, horizonte de 15 min interpolado), `baseline.py` (HA, HA-franja, HA-pool, persistencia, naive estacional), `sarima.py` (SARIMA estacional + respaldo Fourier, pronóstico multi-origen exacto), `gbm.py` + `features.py` (LightGBM directo por horizonte, perfiles HA sin el propio día), `evaluate.py` (MAE/RMSE, skill, IC bootstrap por día), `scripts/run_backtest.py`, notebook 03 (curva de aprendizaje) y 16 pruebas. Bogotá y PEMS-BAY: SARIMA es el mejor; skill vs. HA a 15 min ≈ 0.55–0.65 (D-14).
-- **Sigue:** eventos atípicos del 4 y 5-nov; F1 (`dataset.py`, contexto, EDA).
+- **Sigue:** eventos atípicos del 4 y 5-nov; F1 (`dataset.py`, contexto, EDA). Pendiente de decisión de Manuel (antes de F3): confirmar HA ruta × dow × hora como línea base oficial (HA-pool como referencia).
 - **Bloqueos:** ninguno.
 
 ### 2026-11-05
