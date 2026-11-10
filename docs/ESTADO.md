@@ -3,8 +3,8 @@
 > Punto de entrada de cada sesión. Lo actualiza `/cerrar-sesion` al terminar.
 > El plan completo está en [`plan_siguientes_pasos.md`](plan_siguientes_pasos.md) y las decisiones en [`decisiones.md`](decisiones.md).
 
-**Fase actual:** F1 — Datos y EDA (3/5 tareas; F2 casi completa: falta solo la decisión formal de SARIMA el 16-nov)
-**Próximo paso concreto:** lun 9 / mar 10-nov: `/eventos-atipicos` del 6 y 9-nov (y 10-nov si es martes); `./scripts/sync_data.sh` + `build_context.py`; correr `run_backtest.py --dataset guatemala --smoke` con todos los modelos (ya habrá 2+ días completos); luego F1 tarea 4, `notebooks/02_eda_retraso.ipynb` (figuras F2 y F3), y re-ejecutar el notebook 01.
+**Fase actual:** F1 — Datos y EDA (4/5 tareas; falta congelar D1 y periodos el 13-nov; F2 casi completa: falta solo la decisión formal de SARIMA el 16-nov)
+**Próximo paso concreto:** mar 10-nov: repetir `/eventos-atipicos` del 9-nov (preliminar) y revisar el 10-nov a partir del 11; `./scripts/sync_data.sh` + `build_context.py`; regenerar notebooks 01 y 02 con el 9-nov completo. Mié 11 – jue 12: proponer periodos pico AM / valle / pico PM / resto con T5 y definir la propuesta de D1 (+ D3 solo en rutas con distancia Google/TomTom < ~5 %). **Vie 13-nov: congelar D-retraso y D-periodos en `docs/decisiones.md` (F1 tarea 5).**
 **Fecha de entrega:** primeras dos semanas de diciembre 2026 (fecha exacta pendiente). Plan mínimo si es el 7-dic: ver [F6](fases/F6_redaccion_y_entrega.md).
 
 ## Avance por fase
@@ -13,7 +13,7 @@
 |---|---|---|---|
 | — | [Operación diaria del recolector](fases/00_operacion_diaria.md) | 4-nov → 4-dic | 🟢 En curso (recolectando) |
 | F0 | [Arranque](fases/F0_arranque.md) | 5–8 nov | 🟢 Completa (5-nov) |
-| F1 | [Datos y análisis exploratorio](fases/F1_datos_y_eda.md) | 9–13 nov | 🟡 En curso (3/5 tareas) |
+| F1 | [Datos y análisis exploratorio](fases/F1_datos_y_eda.md) | 9–13 nov | 🟡 En curso (4/5 tareas) |
 | F2 | [Pipeline de modelos con Bogotá](fases/F2_pipeline_modelos_bogota.md) | 9–18 nov | 🟢 Hecha el 5-nov (decisión SARIMA formal el 16-nov) |
 | F3 | [Fold 1: evaluación formativa](fases/F3_fold1_formativo.md) | 21–24 nov | ⚪ Pendiente |
 | F4 | [Corte y evaluación sumativa](fases/F4_corte_y_evaluacion_sumativa.md) | 27–29 nov | ⚪ Pendiente |
@@ -37,6 +37,12 @@ Leyenda: ⚪ pendiente · 🟡 en curso · 🟢 completa / estable · 🔴 bloqu
 ## Bitácora de sesiones
 
 <!-- La más reciente arriba. Formato: fecha · qué se hizo · qué sigue · bloqueos -->
+
+### 2026-11-09
+- **Hecho:** eventos atípicos del 6-nov (2 filas: choque en el viaducto de la 12 calle/C3 de ~medio día y obras del AeroMetro en bulevar Liberación/C2); 9-nov queda `preliminar, repetir`. `sync_data.sh` (panel hasta el 6-nov), `build_context.py` y smoke backtest de Guatemala con HA, SARIMA y LightGBM (solo valida el pipeline; D-17). F1 tarea 4: `notebooks/02_eda_retraso.ipynb` con F2, F3, T4 y T5; notebook 01 re-ejecutado. Decisión D-17: línea base oficial = HA ruta × dow × hora; puente de Villa Hermosa habilitado pero riesgoso (contexto C4).
+- **Hallazgos (3 días):** entrada con retraso alto desde la mañana (CES mediana 27.6 min, Aguilar Batres 20.3); salida crece desde las 12:00 con pico 16:00-18:30 (CES salida > 50 min); hasta 29 % de franjas con retraso negativo (CA-9 Norte salida) → `max(0, D̂)` en costo.
+- **Sigue:** ver "Próximo paso concreto"; congelar D1 y periodos el 13-nov; decisión SARIMA el 16-nov.
+- **Bloqueos:** ninguno.
 
 ### 2026-11-06
 - **Hecho:** eventos atípicos del 4 y 5-nov (5 filas: ataque armado en El Trébol/C3, bus averiado en ruta al Atlántico/C5, trabajos en bulevar Liberación/C2 ×2, concierto en Explanada 5/C2 con confianza baja). F1 tareas 1–3: `dataset.py` (panel v1 con 3 proveedores, motivos de hueco y banderas; corre al final de `sync_data.sh`), `context.py` + `build_context.py` (calendario y lluvia), notebook 01 de calidad (F4, T2, T3). `run_backtest.py --smoke` funciona con Guatemala. Decisiones: D-06 corregido (Mapbox desde 20:30), D-15 (banderas no eliminan datos), D-16 (lluvia). 24 pruebas.

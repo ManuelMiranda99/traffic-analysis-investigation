@@ -1,0 +1,11 @@
+route_id,franjas,pct_ge5,pct_ge10,mediana_min,p90_min,max_min,pct_negativo
+c1_roosevelt_entrada,205,18.0,7.3,1.5,7.3,25.0,25.4
+c1_roosevelt_salida,205,59.0,47.3,8.8,21.2,33.6,5.9
+c2_ces_entrada,205,84.9,82.4,27.6,44.0,52.2,6.3
+c2_ces_salida,205,67.3,59.0,13.8,44.2,72.0,14.1
+c3_aguilar_batres_entrada,205,82.9,70.2,20.3,31.6,40.9,11.2
+c3_aguilar_batres_salida,205,61.0,43.9,8.0,21.0,27.3,23.4
+c4_petapa_entrada,205,88.3,65.9,12.7,25.4,35.5,5.4
+c4_petapa_salida,205,70.7,42.0,8.3,21.2,32.8,5.4
+c5_ca9_norte_entrada,205,54.6,33.2,5.7,18.3,29.1,21.5
+c5_ca9_norte_salida,205,51.2,29.3,5.3,18.4,25.2,29.3

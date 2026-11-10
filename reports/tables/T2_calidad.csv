@@ -1,4 +1,4 @@
 proveedor,dias,completitud_pct,huecos,franjas_antes_del_inicio,job_no_corrio,request_failed,duplicados_panel,pct_deriva_ruta,pct_outlier,pct_atraso_3min,atraso_p50_s
-google,2,100.0,0.0,830,0.0,0.0,0,0.0,3.02,1.04,86.0
-tomtom,2,100.0,0.0,830,0.0,0.0,0,0.0,0.0,1.04,86.0
-mapbox,2,100.0,0.0,930,0.0,0.0,0,6.15,0.52,1.56,90.0
+google,3,100.0,0.0,830,0.0,0.0,0,0.0,4.41,1.39,99.0
+tomtom,3,100.0,0.0,830,0.0,0.0,0,0.0,0.0,1.39,99.0
+mapbox,3,100.0,0.0,930,0.0,0.0,0,8.26,0.35,1.74,99.0

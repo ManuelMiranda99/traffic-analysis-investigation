@@ -51,3 +51,8 @@
 - Para cada franja t se usa la lluvia de la última hora completa ≤ t (Open-Meteo reporta en H la lluvia de H−1 a H); no se guardan horas futuras.
 - Calendario: días de pago 13-nov (el 15 cae domingo) y 30-nov; Black Friday 27-nov; sin feriados; vacaciones escolares = 1 todo el periodo.
 
+
+**D-17 (2026-11-09) — Línea base oficial y contexto del puente de Villa Hermosa.**
+- *Línea base oficial:* HA por ruta × día de la semana × hora (la prometida en el estudio). HA-pool, HA-franja, persistencia y naive estacional se reportan como referencias (D-14). Con pocos días de entrenamiento HA-pool puede superar a HA por dow; se documenta, no se cambia la línea base. Decisión de Manuel.
+- *Puente de Villa Hermosa (C4, San Miguel Petapa):* según Manuel está habilitado, pero de forma polémica y bajo riesgo; se espera menor flujo por la zona. Se menciona como limitación/contexto en C4 (no se modela). Pendiente de fuente periodística si se cita en el informe.
+- *Smoke backtest Guatemala (9-nov, entrenando 4-5 y probando 6-nov):* solo valida el pipeline; persistencia y LightGBM superan al HA (skill a 15 min ≈ 0.59 y 0.56), SARIMA no (−0.09). Sin conclusiones con 2 días.
