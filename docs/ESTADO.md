@@ -3,8 +3,8 @@
 > Punto de entrada de cada sesión. Lo actualiza `/cerrar-sesion` al terminar.
 > El plan completo está en [`plan_siguientes_pasos.md`](plan_siguientes_pasos.md) y las decisiones en [`decisiones.md`](decisiones.md).
 
-**Fase actual:** F1 — Datos y EDA (4/5 tareas; falta congelar D1 y periodos el 13-nov; F2 casi completa: falta solo la decisión formal de SARIMA el 16-nov)
-**Próximo paso concreto:** mar 10-nov: repetir `/eventos-atipicos` del 9-nov (preliminar) y revisar el 10-nov a partir del 11; `./scripts/sync_data.sh` + `build_context.py`; regenerar notebooks 01 y 02 con el 9-nov completo. Mié 11 – jue 12: proponer periodos pico AM / valle / pico PM / resto con T5 y definir la propuesta de D1 (+ D3 solo en rutas con distancia Google/TomTom < ~5 %). **Vie 13-nov: congelar D-retraso y D-periodos en `docs/decisiones.md` (F1 tarea 5).**
+**Fase actual:** F1 — Datos y EDA (4/5 tareas; Actividad 04 del curso el 11-nov 18:00; falta congelar D1 y periodos el 13-nov; F2 casi completa: falta solo la decisión formal de SARIMA el 16-nov)
+**Próximo paso concreto:** mié 11-nov: (1) `./scripts/sync_data.sh` (panel hasta el 10-nov) y `uv run --group analysis python scripts/export_dataset.py`; subir la carpeta a Drive con acceso restringido y entregar la **Actividad 04 antes de las 18:00** con el enlace; (2) `/eventos-atipicos` del 9-nov (repetir) y 10-nov, llenando `origen_hora`; (3) `build_context.py` y regenerar notebooks 01 y 02. Jue 12: proponer periodos pico AM / valle / pico PM / resto con T5 y la propuesta de D1 (+ D3 solo en rutas con distancia Google/TomTom < ~5 %). **Vie 13-nov: congelar D-retraso y D-periodos (F1 tarea 5).**
 **Fecha de entrega:** primeras dos semanas de diciembre 2026 (fecha exacta pendiente). Plan mínimo si es el 7-dic: ver [F6](fases/F6_redaccion_y_entrega.md).
 
 ## Avance por fase
@@ -37,6 +37,12 @@ Leyenda: ⚪ pendiente · 🟡 en curso · 🟢 completa / estable · 🔴 bloqu
 ## Bitácora de sesiones
 
 <!-- La más reciente arriba. Formato: fecha · qué se hizo · qué sigue · bloqueos -->
+
+### 2026-11-10
+- **Hecho:** respuestas para la Actividad 04 del curso (clase 05: ¿los datos permiten responder la pregunta?): veredicto = reformular la pregunta (zona → tramo corredor × sentido; trabajador → persona que recorre el tramo), redefinir D1 (target = estimación de Google, `max(0, ·)`) y sumar la bitácora de eventos; tabla constructo/dimensión/proxy, población objetivo vs. muestra, sesgos y conclusiones defendibles. `sync_data.sh` (panel hasta el 9-nov). `scripts/export_dataset.py` → `data/export/` (no versionada): panel CSV con `evento_atipico`, `evento_programado`, `evento_tipo` y calendario + eventos, días revisados, calendario y lluvia en CSV. D-18: eventos programados como variable de LightGBM (con y sin), imprevistos solo en evaluación; nueva columna `origen_hora` en la bitácora (1 evento con hora deducida de los datos: El Trébol 5-nov) y skill `/eventos-atipicos` actualizada.
+- **Hallazgos (4 días):** 16.4 % de franjas de Google con retraso negativo; `static_duration_s` constante por ruta (CV 0 %); 8.6 % de franjas de Google con evento (235 de 259 programadas, casi todas obras del AeroMetro en la CES). 10-nov: 9 consultas de TomTom con 503 a las 08:30 (Google sin fallas).
+- **Sigue:** ver "Próximo paso concreto". Implementar `evento_programado` (F3 tarea 2b) antes del fold 1. No se hicieron los eventos del 9/10-nov ni la regeneración de notebooks previstos para hoy.
+- **Bloqueos:** ninguno. Pendiente de Manuel: subir `data/export/` a Drive (acceso restringido por términos de Google Maps Platform).
 
 ### 2026-11-09
 - **Hecho:** eventos atípicos del 6-nov (2 filas: choque en el viaducto de la 12 calle/C3 de ~medio día y obras del AeroMetro en bulevar Liberación/C2); 9-nov queda `preliminar, repetir`. `sync_data.sh` (panel hasta el 6-nov), `build_context.py` y smoke backtest de Guatemala con HA, SARIMA y LightGBM (solo valida el pipeline; D-17). F1 tarea 4: `notebooks/02_eda_retraso.ipynb` con F2, F3, T4 y T5; notebook 01 re-ejecutado. Decisión D-17: línea base oficial = HA ruta × dow × hora; puente de Villa Hermosa habilitado pero riesgoso (contexto C4).

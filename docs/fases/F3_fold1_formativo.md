@@ -11,6 +11,7 @@
    - HA oficial (recomendado: HA-principal por ser lo prometido).
    - Orden de SARIMA (grilla pequeña por AIC) o el fallback.
    - Hiperparámetros de LightGBM (8–12 combinaciones) y si el objetivo es el retraso directo o el residuo vs. HA.
+2b. [ ] **Variable `evento_programado` (D-18)** en `features.py` (desde `context/eventos_atipicos.csv`: `cierre_obra` y `evento_masivo`) y bandera de evento en `evaluate.py` para métricas con y sin franjas con evento. Hacerlo antes del fold 1; LightGBM se reporta con y sin la variable.
 3. [ ] **`analysis/cost.py` v1** con `config/cost_params.yaml`: horas perdidas por viaje, día y mes; costo de tiempo y de combustible **por tramo de corredor** (D-08); supuesto de 1 persona por vehículo.
 4. [ ] Prueba `tests/test_cost_formula.py` con un caso calculado a mano.
 5. [ ] Redactar la metodología del informe al ~70 %.

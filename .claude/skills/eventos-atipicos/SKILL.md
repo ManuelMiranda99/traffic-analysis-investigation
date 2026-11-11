@@ -55,6 +55,7 @@ Para cada evento candidato:
 - **severidad:** `alta` (bloqueo total o carriles cerrados > 1 h en el corredor) · `media` (carril cerrado o reducción notable) · `baja` (incidente menor o cerca del corredor).
 - **confianza:** `alta` (fuente oficial —PMT, Provial, municipalidad— o 2+ medios) · `media` (1 medio con lugar y hora) · `baja` (mención vaga). Proponer para registro solo `alta` y `media`; las `baja` se mencionan al usuario pero no se registran salvo que él lo pida.
 - **hora_ini / hora_fin:** `HH:MM` aproximada; si la nota no da hora, dejar vacío y explicarlo en `nota`.
+- **origen_hora:** de dónde sale la ventana horaria: `noticia` (hora publicada o deducida de la nota) · `usuario` (la aportó Manuel) · `datos` (deducida del retraso observado en el panel) · `sin_hora` (horas vacías). Preferir siempre una hora de la noticia; usar `datos` solo como último recurso y decirlo (D-18: esos eventos no se pueden comparar contra el mismo retraso).
 - **sentido:** `entrada`, `salida`, `ambos` o vacío si no se sabe.
 
 ### Contraste con los datos (si existen)
@@ -75,7 +76,7 @@ Preguntar: "¿Registro los eventos 1, 2, …? Puedes corregir o agregar eventos 
 
 Tras la confirmación:
 
-- Agregar filas a `context/eventos_atipicos.csv` (columnas: `fecha,hora_ini,hora_fin,corridor_id,sentido,tipo,severidad,confianza,descripcion,fuente_url,nota`). Fecha `YYYY-MM-DD`. Entrecomillar campos con comas. Un evento que afecta 2 corredores = 2 filas.
+- Agregar filas a `context/eventos_atipicos.csv` (columnas: `fecha,hora_ini,hora_fin,origen_hora,corridor_id,sentido,tipo,severidad,confianza,descripcion,fuente_url,nota`). Fecha `YYYY-MM-DD`. Entrecomillar campos con comas. Un evento que afecta 2 corredores = 2 filas.
 - Agregar una fila por fecha revisada a `context/dias_revisados.csv` (`fecha,revisado_el,n_eventos,nota`), incluso si hubo 0 eventos.
 - Validar que el CSV sigue siendo legible: `uv run --group analysis python -c "import pandas as pd; print(pd.read_csv('context/eventos_atipicos.csv').tail())"`.
 - No hacer commit por separado; queda para `/cerrar-sesion` (salvo que el usuario lo pida).
