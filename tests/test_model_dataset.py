@@ -55,3 +55,10 @@ def test_periodos_d21():
     from traffic_gt.analysis.model_dataset import periodo
     h = pd.Series(["05:50", "06:00", "10:50", "11:00", "15:50", "16:00", "18:50", "19:00", "20:50"])
     assert periodo(h).tolist() == ["resto", "pico_am", "pico_am", "valle", "valle", "pico_pm", "pico_pm", "resto", "resto"]
+
+
+def test_periodos_evaluate_igual_a_dataset():
+    from traffic_gt.analysis.evaluate import PERIODS
+    from traffic_gt.analysis.model_dataset import PERIODOS
+    to_min = lambda h: int(h[:2]) * 60 + int(h[3:])
+    assert PERIODS == [(n, to_min(a), to_min(b)) for n, a, b in PERIODOS]

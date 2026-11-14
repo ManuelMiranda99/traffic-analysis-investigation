@@ -15,11 +15,11 @@ from traffic_gt.analysis.splits import Fold, SeriesMatrix, targets
 
 START_MIN = 5 * 60
 
-# Propuesta inicial (plan 4.7). Se congela con los datos de Guatemala el 13-nov (F1).
+# Congelados el 13-nov (D-21); deben coincidir con model_dataset.PERIODOS.
 PERIODS = [
-    ("pico_am", 6 * 60, 9 * 60),
-    ("valle", 9 * 60, 16 * 60),
-    ("pico_pm", 16 * 60 + 30, 19 * 60 + 30),
+    ("pico_am", 6 * 60, 11 * 60),
+    ("valle", 11 * 60, 16 * 60),
+    ("pico_pm", 16 * 60, 19 * 60),
 ]
 DOW_NAMES = ["lun", "mar", "mie", "jue", "vie"]
 
