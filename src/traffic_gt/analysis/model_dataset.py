@@ -48,6 +48,16 @@ MAPBOX_COLS = {
     "qc_route_drift": "mapbox_route_drift",
 }
 CAL_COLS = ["dia_pago", "black_friday", "feriado", "vacaciones_escolares"]
+# D-21: periodos del día (hora de inicio inclusiva, hora de fin exclusiva)
+PERIODOS = [("pico_am", "06:00", "11:00"), ("valle", "11:00", "16:00"), ("pico_pm", "16:00", "19:00")]
+D3_EXCLUIDAS = {"c1_roosevelt_salida", "c3_aguilar_batres_entrada"}  # D-20: TomTom recorre otra ruta
+
+
+def periodo(hhmm: pd.Series) -> pd.Series:
+    out = pd.Series("resto", index=hhmm.index)
+    for nombre, ini, fin in PERIODOS:
+        out[(hhmm >= ini) & (hhmm < fin)] = nombre
+    return out
 
 
 def event_flags(df: pd.DataFrame, events: pd.DataFrame) -> pd.DataFrame:
@@ -81,6 +91,8 @@ def build_model_dataset(panel: pd.DataFrame, calendar: pd.DataFrame, rain: pd.Da
     d = d.merge(tt, on=KEY, how="left").merge(mb, on=KEY, how="left")
 
     d["hora"] = d["slot_local"].dt.strftime("%H:%M")
+    d["periodo"] = periodo(d["hora"])
+    d["d3_valida"] = ~d["route_id"].isin(D3_EXCLUIDAS)
     fecha = d["slot_local"].dt.strftime("%Y-%m-%d")
     cal = calendar.set_index("fecha")[CAL_COLS]
     for c in CAL_COLS:

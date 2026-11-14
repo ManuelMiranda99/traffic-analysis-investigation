@@ -49,3 +49,9 @@ def test_event_flags_both_directions_and_programmed():
     assert f["evento_atipico"].tolist() == [True, False, True, True, True, True]
     assert f["evento_programado"].sum() == 5  # obra (todo el día, entrada) + evento masivo (ambos)
     assert f.loc[2, "evento_tipo"] == "evento_masivo;cierre_obra"
+
+
+def test_periodos_d21():
+    from traffic_gt.analysis.model_dataset import periodo
+    h = pd.Series(["05:50", "06:00", "10:50", "11:00", "15:50", "16:00", "18:50", "19:00", "20:50"])
+    assert periodo(h).tolist() == ["resto", "pico_am", "pico_am", "valle", "valle", "pico_pm", "pico_pm", "resto", "resto"]

@@ -3,8 +3,8 @@
 > Punto de entrada de cada sesión. Lo actualiza `/cerrar-sesion` al terminar.
 > El plan completo está en [`plan_siguientes_pasos.md`](plan_siguientes_pasos.md) y las decisiones en [`decisiones.md`](decisiones.md).
 
-**Fase actual:** F1 — Datos y EDA (4/5 tareas; Actividad 04 del curso el 11-nov 18:00; falta congelar D1 y periodos el 13-nov; F2 casi completa: falta solo la decisión formal de SARIMA el 16-nov)
-**Próximo paso concreto:** mié 11-nov: (1) `./scripts/sync_data.sh` (panel hasta el 10-nov) y `uv run --group analysis python scripts/export_dataset.py`; subir la carpeta a Drive con acceso restringido y entregar la **Actividad 04 antes de las 18:00** con el enlace; (2) `/eventos-atipicos` del 9-nov (repetir) y 10-nov, llenando `origen_hora`; (3) `build_context.py` y regenerar notebooks 01 y 02. Jue 12: proponer periodos pico AM / valle / pico PM / resto con T5 y la propuesta de D1 (+ D3 solo en rutas con distancia Google/TomTom < ~5 %). **Vie 13-nov: congelar D-retraso y D-periodos (F1 tarea 5).**
+**Fase actual:** F1 completa (13-nov). Siguiente: decisión SARIMA (F2, lun 16-nov) y preparación del fold 1 (F3, 21–24 nov)
+**Próximo paso concreto:** lun 16-nov: (1) `/eventos-atipicos` del 13-nov (picop en km 12.5 de la CES y ataque en Roosevelt ya identificados) y del 16-nov; (2) `sync_data.sh` y backtest de Guatemala con SARIMA estacional vs. Fourier → **decisión SARIMA (D-22)**; (3) implementar `evento_programado` en LightGBM (F3 tarea 2b) usando el dataset único. Pendiente de Manuel: subir `data/export/dataset_modelo_guatemala_*.csv` a Drive (un solo archivo, D-19).
 **Fecha de entrega:** primeras dos semanas de diciembre 2026 (fecha exacta pendiente). Plan mínimo si es el 7-dic: ver [F6](fases/F6_redaccion_y_entrega.md).
 
 ## Avance por fase
@@ -13,7 +13,7 @@
 |---|---|---|---|
 | — | [Operación diaria del recolector](fases/00_operacion_diaria.md) | 4-nov → 4-dic | 🟢 En curso (recolectando) |
 | F0 | [Arranque](fases/F0_arranque.md) | 5–8 nov | 🟢 Completa (5-nov) |
-| F1 | [Datos y análisis exploratorio](fases/F1_datos_y_eda.md) | 9–13 nov | 🟡 En curso (4/5 tareas) |
+| F1 | [Datos y análisis exploratorio](fases/F1_datos_y_eda.md) | 9–13 nov | 🟢 Completa (13-nov) |
 | F2 | [Pipeline de modelos con Bogotá](fases/F2_pipeline_modelos_bogota.md) | 9–18 nov | 🟢 Hecha el 5-nov (decisión SARIMA formal el 16-nov) |
 | F3 | [Fold 1: evaluación formativa](fases/F3_fold1_formativo.md) | 21–24 nov | ⚪ Pendiente |
 | F4 | [Corte y evaluación sumativa](fases/F4_corte_y_evaluacion_sumativa.md) | 27–29 nov | ⚪ Pendiente |
@@ -27,7 +27,7 @@ Leyenda: ⚪ pendiente · 🟡 en curso · 🟢 completa / estable · 🔴 bloqu
 | Fecha | Hito |
 |---|---|
 | ~~dom 8-nov~~ | ~~Decisión sobre Bogotá~~ ✅ tomada el 4-nov (D-11) |
-| vie 13-nov | Congelar definición del retraso y periodos pico/valle |
+| ~~vie 13-nov~~ | ~~Congelar definición del retraso y periodos pico/valle~~ ✅ D-20 y D-21 |
 | lun 16-nov | Decisión SARIMA estacional vs. fallback Fourier |
 | mar 24-nov | Congelar configuración de modelos (tag `config-frozen`) |
 | vie 27-nov 20:50 | Corte de datos para el análisis |
@@ -37,6 +37,12 @@ Leyenda: ⚪ pendiente · 🟡 en curso · 🟢 completa / estable · 🔴 bloqu
 ## Bitácora de sesiones
 
 <!-- La más reciente arriba. Formato: fecha · qué se hizo · qué sigue · bloqueos -->
+
+### 2026-11-13
+- **Hecho:** feedback de la Actividad 04 → **dataset único de modelado** (D-19): `model_dataset.py` → `data/processed/dataset_modelo.parquet`, una fila por ruta × franja (Google + TomTom + Mapbox + calendario + lluvia + eventos + `periodo`), lo usan `run_backtest.py` y `export_dataset.py` (un solo CSV) + `docs/diccionario_dataset.md`. Corregido `rain_at_slots` (tolerancia 1 h). Eventos atípicos del 9 al 12-nov (10 filas: ataques armados en CA-9 9 y 11-nov, accidente en km 17 Interamericana que afectó Roosevelt salida 11-nov, lluvia intensa en C3/C4 12-nov, AeroMetro diario). Notebooks 01 y 02 regenerados (7 días). **F1 completa:** D-20 (D1 principal sin recortar; D3 en 8 rutas) y D-21 (pico AM 06:00–10:59, valle 11:00–15:59, pico PM 16:00–18:59, resto). 27 pruebas.
+- **Hallazgos:** pico AM de entrada largo (~5 h, mediana 18.4 min); pico PM de salida mediana 21 min. Sin explicación en noticias para el exceso de CES y CA-9 entrada la mañana del 10-nov.
+- **Sigue:** ver "Próximo paso concreto".
+- **Bloqueos:** ninguno.
 
 ### 2026-11-10
 - **Hecho:** respuestas para la Actividad 04 del curso (clase 05: ¿los datos permiten responder la pregunta?): veredicto = reformular la pregunta (zona → tramo corredor × sentido; trabajador → persona que recorre el tramo), redefinir D1 (target = estimación de Google, `max(0, ·)`) y sumar la bitácora de eventos; tabla constructo/dimensión/proxy, población objetivo vs. muestra, sesgos y conclusiones defendibles. `sync_data.sh` (panel hasta el 9-nov). `scripts/export_dataset.py` → `data/export/` (no versionada): panel CSV con `evento_atipico`, `evento_programado`, `evento_tipo` y calendario + eventos, días revisados, calendario y lluvia en CSV. D-18: eventos programados como variable de LightGBM (con y sin), imprevistos solo en evaluación; nueva columna `origen_hora` en la bitácora (1 evento con hora deducida de los datos: El Trébol 5-nov) y skill `/eventos-atipicos` actualizada.

@@ -23,6 +23,7 @@ Tiempos en segundos; distancias en metros. Vacío = sin dato (ver `qc_missing_re
 | `slot_idx` | Índice de franja en el día (0 = 05:00 … 95 = 20:50). |
 | `hora` | Hora de la franja (`HH:MM`). |
 | `freq_min` | Frecuencia de la malla (10). |
+| `periodo` | Periodo del día (D-21): `pico_am` 06:00–10:59 · `valle` 11:00–15:59 · `pico_pm` 16:00–18:59 · `resto`. |
 
 ## Google (fuente principal)
 
@@ -34,6 +35,7 @@ Tiempos en segundos; distancias en metros. Vacío = sin dato (ver `qc_missing_re
 | `delay_s` | **D1 = `duration_s − static_duration_s`** (objetivo). Puede ser negativo. |
 | `tti` | Índice de tiempo de viaje = `duration_s / static_duration_s`. |
 | `delay_tomtom_ff_s` | D3 = duración de Google − flujo libre de TomTom (análisis de sensibilidad). |
+| `d3_valida` | D3 se usa solo si es verdadero (D-20: se excluyen Roosevelt salida y Aguilar Batres entrada). |
 | `requested_at_utc` | Hora real de la consulta (UTC). |
 | `qc_missing_reason` | Motivo del hueco: `antes_del_inicio`, `job_no_corrio`, `request_failed`; vacío si hay dato. |
 | `qc_route_drift` | Distancia > 3 % distinta de la mediana de la ruta. |

@@ -69,3 +69,14 @@
 - `run_backtest.py --dataset guatemala` lee este archivo; `scripts/export_dataset.py` lo exporta como **un solo CSV** (`data/export/dataset_modelo_guatemala_<ini>_a_<fin>.csv`) y borra los CSV sueltos anteriores.
 - Los rezagos, promedios móviles y perfiles HA no van en el archivo: se calculan dentro de cada fold para no filtrar información del periodo de prueba.
 - *Corrección colateral:* `rain_at_slots` ahora usa tolerancia de 1 h; antes, si la lluvia no llegaba hasta la fecha del panel, se arrastraba el último valor a los días siguientes.
+
+**D-20 (2026-11-13) — Definición del retraso congelada (F1 tarea 5).**
+- *Principal:* **D1 = `duration_s − static_duration_s` de Google** (s), por ruta × franja. Es el objetivo de todos los modelos y se usa **sin recortar** (16.1 % de franjas negativas con 6 días). Solo el costo usa `max(0, D̂)`.
+- *Sensibilidad:* **D3 = duración de Google − flujo libre de TomTom** (`delay_tomtom_ff_s`), solo en las 8 rutas con distancia TomTom/Google < 5 % de diferencia. Se excluyen `c1_roosevelt_salida` (+16.5 %) y `c3_aguilar_batres_entrada` (+18.4 %): TomTom recorre otra ruta. `c3_aguilar_batres_salida` (+4.6 %) se incluye.
+- *D2* (duración − p05 de entrenamiento) no es definición principal; se menciona como alternativa. Decisión de Manuel.
+
+**D-21 (2026-11-13) — Periodos del día congelados (F1 tarea 5).**
+- Regla: pico = medias horas en que la mediana del sentido dominante ≥ 75 % de su máximo (6 días, 5–12 nov).
+- **Pico AM 06:00–10:59** (entrada +15 a +21 min, meseta larga) · **Valle 11:00–15:59** · **Pico PM 16:00–18:59** (salida +18 a +23 min; máximo del día 17:30) · **Resto** 05:00–05:59 y 19:00–20:50.
+- Iguales para ambos sentidos; los resultados se reportan por sentido. Columna `periodo` en el dataset único (`pico_am`, `valle`, `pico_pm`, `resto`).
+- Hallazgo a reportar: el pico AM de entrada dura ~5 h; posible efecto de vacaciones escolares y obras del AeroMetro (no separable; sin lenguaje causal). Decisión de Manuel.
