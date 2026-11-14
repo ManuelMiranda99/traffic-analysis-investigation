@@ -135,7 +135,8 @@ def rain_at_slots(panel: pd.DataFrame, rain: pd.DataFrame, col: str = "precip_mm
     left = panel[["corridor_id", "slot_local"]].reset_index().sort_values("slot_local")
     right = rain[["corridor_id", "hour_local", col]].dropna(subset=[col]).sort_values("hour_local")
     m = pd.merge_asof(
-        left, right, left_on="slot_local", right_on="hour_local", by="corridor_id", direction="backward"
+        left, right, left_on="slot_local", right_on="hour_local", by="corridor_id", direction="backward",
+        tolerance=pd.Timedelta("1h"),  # sin dato de la última hora → NaN (no arrastrar lluvia de días anteriores)
     )
     return m.set_index("index")[col].reindex(panel.index).rename(f"rain_{col}")
 

@@ -39,7 +39,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PANELS = {
     "bogota": ROOT / "data/external/bogota/panel.parquet",
     "pems_bay": ROOT / "data/external/pems_bay/panel.parquet",
-    "guatemala": ROOT / "data/processed/panel.parquet",
+    "guatemala": ROOT / "data/processed/dataset_modelo.parquet",  # dataset único (D-19)
 }
 DEFAULT_MODELS = ["ha", "ha_franja", "ha_pool", "persistencia", "naive_estacional", "sarima", "gbm"]
 
