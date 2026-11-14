@@ -41,7 +41,7 @@ PANELS = {
     "pems_bay": ROOT / "data/external/pems_bay/panel.parquet",
     "guatemala": ROOT / "data/processed/dataset_modelo.parquet",  # dataset único (D-19)
 }
-DEFAULT_MODELS = ["ha", "ha_franja", "ha_pool", "persistencia", "naive_estacional", "sarima", "gbm"]
+DEFAULT_MODELS = ["ha", "ha_franja", "ha_pool", "persistencia", "naive_estacional", "sarima", "gbm", "reg_lineal", "reg_lightgbm"]
 
 
 def load(dataset: str) -> SeriesMatrix:
@@ -49,7 +49,7 @@ def load(dataset: str) -> SeriesMatrix:
     if dataset == "guatemala" and "provider" in p.columns:
         p = p[p["provider"] == "google"]
     validate_panel(p)
-    return SeriesMatrix.from_panel(p)
+    return SeriesMatrix.from_panel(p, exog=["evento_programado", "dia_pago"])  # exógenas solo en Guatemala
 
 
 def main() -> None:

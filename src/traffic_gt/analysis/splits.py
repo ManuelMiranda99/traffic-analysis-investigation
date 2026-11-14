@@ -12,7 +12,7 @@
 from __future__ import annotations
 
 import math
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 import numpy as np
 import pandas as pd
@@ -38,6 +38,8 @@ class SeriesMatrix:
     dataset: str
     corridor: list[str]
     direction: list[str]
+    # Variables exógenas conocidas de antemano, mismas dimensiones que Y (p. ej. evento_programado, dia_pago).
+    exog: dict[str, np.ndarray] = field(default_factory=dict)
 
     @property
     def n_slots(self) -> int:
@@ -48,14 +50,20 @@ class SeriesMatrix:
         return self.days.day_of_week.to_numpy()
 
     @classmethod
-    def from_panel(cls, panel: pd.DataFrame, value: str = "delay_s") -> SeriesMatrix:
+    def from_panel(cls, panel: pd.DataFrame, value: str = "delay_s", exog: list[str] = ()) -> SeriesMatrix:
         routes = sorted(panel["route_id"].unique())
         days = pd.DatetimeIndex(sorted(panel["date"].unique()))
         n = int(panel["slot_idx"].max()) + 1
         r = pd.Categorical(panel["route_id"], categories=routes).codes
         d = days.get_indexer(pd.DatetimeIndex(panel["date"]))
         Y = np.full((len(routes), len(days), n), np.nan)
-        Y[r, d, panel["slot_idx"].to_numpy()] = panel[value].to_numpy(dtype=float)
+        s = panel["slot_idx"].to_numpy()
+        Y[r, d, s] = panel[value].to_numpy(dtype=float)
+        X = {}
+        for c in exog:
+            if c in panel.columns:
+                X[c] = np.full_like(Y, np.nan)
+                X[c][r, d, s] = panel[c].to_numpy(dtype=float)
         meta = panel.drop_duplicates("route_id").set_index("route_id").loc[routes]
         return cls(
             Y=Y,
@@ -65,6 +73,7 @@ class SeriesMatrix:
             dataset=str(panel["dataset"].iloc[0]),
             corridor=meta["corridor_id"].tolist(),
             direction=meta["direction"].tolist(),
+            exog=X,
         )
 
 

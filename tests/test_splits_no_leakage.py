@@ -84,3 +84,28 @@ def test_models_do_not_peek(name):
     p2 = get_model(name).fit(M2, fold).predict(M2, fold, [10, 15, 60])
     for h in p1:
         np.testing.assert_allclose(p1[h][:, d_i, o], p2[h][:, d_i, o])
+
+
+def test_regresion_sin_rezagos_no_mira_el_dia_de_prueba():
+    """D-22: la regresión sin rezagos no usa Y del día de prueba ni del futuro."""
+    import pandas as pd
+
+    from traffic_gt.analysis.models import get_model
+    from traffic_gt.analysis.splits import Fold, SeriesMatrix
+
+    rng = np.random.default_rng(0)
+    R, D, S = 2, 4, 96
+    Y = rng.normal(300, 60, (R, D, S))
+    days = pd.bdate_range("2026-11-09", periods=D)
+    ex = {"evento_programado": np.zeros((R, D, S)), "dia_pago": np.zeros((R, D, S))}
+    M = SeriesMatrix(Y=Y, routes=["a", "b"], days=days, freq_min=10, dataset="t", corridor=["c", "c"],
+                     direction=["entrada", "salida"], exog=ex)
+    fold = Fold("f", np.arange(3), np.array([3]))
+    for name in ("reg_lineal", "reg_lightgbm"):
+        p1 = get_model(name).fit(M, fold).predict(M, fold, [10, 60])
+        Y2 = Y.copy(); Y2[:, 3] = 0
+        M2 = SeriesMatrix(Y=Y2, routes=M.routes, days=days, freq_min=10, dataset="t", corridor=M.corridor,
+                          direction=M.direction, exog=ex)
+        p2 = get_model(name).fit(M2, fold).predict(M2, fold, [10, 60])
+        for h in (10, 60):
+            np.testing.assert_allclose(p1[h], p2[h], equal_nan=True)

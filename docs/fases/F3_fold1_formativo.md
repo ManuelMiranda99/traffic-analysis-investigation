@@ -6,7 +6,7 @@
 
 ## Tareas
 
-1. [ ] **Fold 1:** entrenar 4–13 nov, probar 16–20 nov (`run_backtest.py --dataset guatemala --fold 1`).
+1. [ ] **Fold 1:** entrenar 4–13 nov, probar 16–20 nov (`run_backtest.py --dataset guatemala --fold 1`). Incluye `reg_lineal` y `reg_lightgbm` como referencias (D-22).
 2. [ ] Con el fold 1, y **solo** con él, elegir:
    - HA oficial (recomendado: HA-principal por ser lo prometido).
    - Orden de SARIMA (grilla pequeña por AIC) o el fallback.

@@ -80,3 +80,8 @@
 - **Pico AM 06:00–10:59** (entrada +15 a +21 min, meseta larga) · **Valle 11:00–15:59** · **Pico PM 16:00–18:59** (salida +18 a +23 min; máximo del día 17:30) · **Resto** 05:00–05:59 y 19:00–20:50.
 - Iguales para ambos sentidos; los resultados se reportan por sentido. Columna `periodo` en el dataset único (`pico_am`, `valle`, `pico_pm`, `resto`).
 - Hallazgo a reportar: el pico AM de entrada dura ~5 h; posible efecto de vacaciones escolares y obras del AeroMetro (no separable; sin lenguaje causal). Decisión de Manuel.
+
+**D-22 (2026-11-13) — Regresión sin rezagos como modelo de referencia (sugerencia del curso).**
+- Se agregan `reg_lineal` (Ridge con ruta × hora y ruta × día de la semana) y `reg_lightgbm` (LightGBM con ruta, franja y día de la semana), ambos con `evento_programado` y `dia_pago` como exógenas (`models/regression.py`, `SeriesMatrix.exog`). Solo usan variables conocidas de antemano; el pronóstico no depende del horizonte.
+- Entran a `DEFAULT_MODELS` de `run_backtest.py`, así que corren en los folds 1 y 2 como **referencias** (la línea base oficial sigue siendo HA, D-17). Objetivo para la presentación final: medir cuánto aporta el componente de serie de tiempo comparando LightGBM con y sin rezagos.
+- Exploratorio previo (`scripts/exploratorio_regresion.py`, validación expandida 10–12 nov, formativo): skill vs HA a 15 min — LightGBM con rezagos 0.55, persistencia 0.52, `reg_lightgbm` 0.09, `reg_lineal` −0.12; a 60 min 0.18 / −0.13 / 0.09 / −0.10. Prueba de no fuga en `tests/test_splits_no_leakage.py`. Decisión de Manuel.
