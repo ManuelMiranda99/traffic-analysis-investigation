@@ -7,7 +7,7 @@
   completa con esos parámetros fijos (sin reestimar) y, desde el estado filtrado en cada origen t,
   se proyecta k pasos: ŷ(t+k) = d(t+k) + Z (T^k a(t|t) + Σ_{j<k} T^j c). Es el pronóstico exacto del
   modelo con información ≤ t, para todos los orígenes a la vez.
-- Fallback (decisión del 16-nov): ARMA(p,q) con regresores de Fourier de periodo S (K armónicos) y
+- Fallback (evaluado y descartado el 16-nov, D-23): ARMA(p,q) con regresores de Fourier de periodo S (K armónicos) y
   dummies de día de la semana: "SARIMAX con estacionalidad determinística".
 """
 

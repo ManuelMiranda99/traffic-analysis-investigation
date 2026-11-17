@@ -4,7 +4,7 @@ from traffic_gt.analysis.models.base import Model, StepModel
 
 __all__ = ["MODEL_NAMES", "Model", "StepModel", "get_model"]
 
-MODEL_NAMES = ["ha", "ha_franja", "ha_pool", "persistencia", "naive_estacional", "sarima", "sarima_fourier", "gbm", "reg_lineal", "reg_lightgbm"]
+MODEL_NAMES = ["ha", "ha_franja", "ha_pool", "persistencia", "naive_estacional", "sarima", "sarima_fourier", "gbm", "gbm_sin_eventos", "reg_lineal", "reg_lightgbm"]
 
 
 def get_model(name: str, **kw) -> Model:
@@ -27,10 +27,10 @@ def get_model(name: str, **kw) -> Model:
         from traffic_gt.analysis.models.sarima import SarimaFourier
 
         return SarimaFourier(**kw)
-    if name == "gbm":
+    if name in ("gbm", "gbm_sin_eventos"):
         from traffic_gt.analysis.models.gbm import GBM
 
-        return GBM(**kw)
+        return GBM(**kw) if name == "gbm" else GBM(use_events=False, **kw)
     if name in ("reg_lineal", "reg_lightgbm"):
         from traffic_gt.analysis.models.regression import RegGBM, RegLinear
 

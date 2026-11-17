@@ -40,14 +40,18 @@ def _rows(Xs: np.ndarray, ys: np.ndarray):
 class GBM(Model):
     name = "gbm"
 
-    def __init__(self, params: dict | None = None, target: str = "level", max_rounds: int = 2000):
+    def __init__(self, params: dict | None = None, target: str = "level", max_rounds: int = 2000,
+                 use_events: bool = True):
         self.params = {**DEFAULT_PARAMS, **(params or {})}
         self.target = target
         self.max_rounds = max_rounds
+        self.use_events = use_events  # D-18: LightGBM se reporta con y sin `evento_programado`
+        if not use_events:
+            self.name = "gbm_sin_eventos"
         self._info = {}
 
     def _xy(self, M, fold, h, days, orig):
-        names, X = design(M, fold, h, orig)
+        names, X = design(M, fold, h, orig, exclude=() if self.use_events else ("evento_prog_t",))
         y = targets(M.Y, h, M.freq_min)
         X, y = X[:, days], y[:, days]
         base = X[..., names.index("ha_dow_hour_t")] if self.target == "residual" else 0
@@ -86,4 +90,4 @@ class GBM(Model):
         return out
 
     def info(self):
-        return {"target": self.target, **self._info}
+        return {"target": self.target, "use_events": self.use_events, **self._info}

@@ -3,8 +3,8 @@
 > Punto de entrada de cada sesión. Lo actualiza `/cerrar-sesion` al terminar.
 > El plan completo está en [`plan_siguientes_pasos.md`](plan_siguientes_pasos.md) y las decisiones en [`decisiones.md`](decisiones.md).
 
-**Fase actual:** F1 completa (13-nov). Siguiente: decisión SARIMA (F2, lun 16-nov) y preparación del fold 1 (F3, 21–24 nov)
-**Próximo paso concreto:** lun 16-nov: (1) `/eventos-atipicos` del 13-nov (picop en km 12.5 de la CES y ataque en Roosevelt ya identificados) y del 16-nov; (2) `sync_data.sh` y backtest de Guatemala con SARIMA estacional vs. Fourier → **decisión SARIMA (D-23)**; (3) implementar `evento_programado` en LightGBM (F3 tarea 2b) usando el dataset único.
+**Fase actual:** F2 cerrada con D-23 (16-nov). Siguiente: F3, fold 1 (21–24 nov)
+**Próximo paso concreto:** mar 17-nov: (1) repetir `/eventos-atipicos` del 16-nov (quedó `preliminar, repetir`) y hacer el del 17-nov; (2) entregar la Actividad 5 el mié 18-nov 18:00 (pegar link de Drive del CSV; cambios listos en el doc del avance); (3) empezar `analysis/cost.py` v1 (F3 tarea 3) mientras llegan los datos del fold 1.
 **Fecha de entrega:** primeras dos semanas de diciembre 2026 (fecha exacta pendiente). Plan mínimo si es el 7-dic: ver [F6](fases/F6_redaccion_y_entrega.md).
 
 ## Avance por fase
@@ -14,8 +14,8 @@
 | — | [Operación diaria del recolector](fases/00_operacion_diaria.md) | 4-nov → 4-dic | 🟢 En curso (recolectando) |
 | F0 | [Arranque](fases/F0_arranque.md) | 5–8 nov | 🟢 Completa (5-nov) |
 | F1 | [Datos y análisis exploratorio](fases/F1_datos_y_eda.md) | 9–13 nov | 🟢 Completa (13-nov) |
-| F2 | [Pipeline de modelos con Bogotá](fases/F2_pipeline_modelos_bogota.md) | 9–18 nov | 🟢 Hecha el 5-nov (decisión SARIMA formal el 16-nov) |
-| F3 | [Fold 1: evaluación formativa](fases/F3_fold1_formativo.md) | 21–24 nov | ⚪ Pendiente |
+| F2 | [Pipeline de modelos con Bogotá](fases/F2_pipeline_modelos_bogota.md) | 9–18 nov | 🟢 Completa (D-23 el 16-nov) |
+| F3 | [Fold 1: evaluación formativa](fases/F3_fold1_formativo.md) | 21–24 nov | 🟡 En curso (tarea 2b hecha) |
 | F4 | [Corte y evaluación sumativa](fases/F4_corte_y_evaluacion_sumativa.md) | 27–29 nov | ⚪ Pendiente |
 | F5 | [Costo, escenarios, fuentes y demostración](fases/F5_costo_escenarios_demo.md) | 30 nov – 2 dic | ⚪ Pendiente |
 | F6 | [Redacción y entrega](fases/F6_redaccion_y_entrega.md) | 30 nov – 4 dic (buffer 11-dic) | ⚪ Pendiente |
@@ -28,7 +28,8 @@ Leyenda: ⚪ pendiente · 🟡 en curso · 🟢 completa / estable · 🔴 bloqu
 |---|---|
 | ~~dom 8-nov~~ | ~~Decisión sobre Bogotá~~ ✅ tomada el 4-nov (D-11) |
 | ~~vie 13-nov~~ | ~~Congelar definición del retraso y periodos pico/valle~~ ✅ D-20 y D-21 |
-| lun 16-nov | Decisión SARIMA estacional vs. fallback Fourier |
+| ~~lun 16-nov~~ | ~~Decisión SARIMA estacional vs. fallback Fourier~~ ✅ D-23 |
+| mié 18-nov 18:00 | Entrega de la Actividad 5 (avance preliminar) |
 | mar 24-nov | Congelar configuración de modelos (tag `config-frozen`) |
 | vie 27-nov 20:50 | Corte de datos para el análisis |
 | mié 2-dic | Borrador completo del informe |
@@ -37,6 +38,12 @@ Leyenda: ⚪ pendiente · 🟡 en curso · 🟢 completa / estable · 🔴 bloqu
 ## Bitácora de sesiones
 
 <!-- La más reciente arriba. Formato: fecha · qué se hizo · qué sigue · bloqueos -->
+
+### 2026-11-16
+- **Hecho:** **D-23: SARIMA estacional oficial**, Fourier queda como fallback fuera de `DEFAULT_MODELS` (`scripts/decision_sarima.py`, validación expandida 10–13 nov → `reports/tables/decision_sarima*.{csv,json}`; skill vs HA 0.54 vs 0.53 a 15 min y 0.24 vs 0.13 a 60 min). **F3 tarea 2b:** `evento_programado` en LightGBM (`evento_prog_t`), modelo `gbm_sin_eventos`, columnas `con_evento`/`bitacora_revisada` y `metrics_evento.csv` (solo días revisados); 3 pruebas nuevas. Eventos atípicos del 13-nov (5) y 16-nov (3, preliminar). Documento del avance para la Actividad 5 (artifact de Claude) validado contra la transcripción de la clase y contra el PDF del equipo; `scripts/figuras_actividad5.py` → `reports/figures/A5_*.png` (histograma del retraso, heatmap de concordancia, error por horizonte y mejora vs HA) y `reports/tables/A5_concordancia_spearman.csv`.
+- **Hallazgos:** concordancia Google–Mapbox **0.81** (Spearman dentro de ruta, mediana de 10; CES entrada 0.45). La cifra anterior de 0.16 comparaba contra el retraso de Mapbox respecto a su típico (otra medida; 0.33 dentro de ruta). Lluvia vs retraso 0.05. Smoke 13-nov: gbm 0.575 vs gbm_sin_eventos 0.570 a 15 min.
+- **Sigue:** ver "Próximo paso concreto". Decidir antes del 24-nov si lluvia/Mapbox entran a LightGBM.
+- **Bloqueos:** ninguno. Pendiente de Manuel: link de Drive en la Actividad 5; borrar `Transcripcion-clase.txt` (no versionado).
 
 ### 2026-11-13
 - **Hecho:** feedback de la Actividad 04 → **dataset único de modelado** (D-19): `model_dataset.py` → `data/processed/dataset_modelo.parquet`, una fila por ruta × franja (Google + TomTom + Mapbox + calendario + lluvia + eventos + `periodo`), lo usan `run_backtest.py` y `export_dataset.py` (un solo CSV) + `docs/diccionario_dataset.md`. Corregido `rain_at_slots` (tolerancia 1 h). Eventos atípicos del 9 al 12-nov (10 filas: ataques armados en CA-9 9 y 11-nov, accidente en km 17 Interamericana que afectó Roosevelt salida 11-nov, lluvia intensa en C3/C4 12-nov, AeroMetro diario). Notebooks 01 y 02 regenerados (7 días). **F1 completa:** D-20 (D1 principal sin recortar; D3 en 8 rutas) y D-21 (pico AM 06:00–10:59, valle 11:00–15:59, pico PM 16:00–18:59, resto). 29 pruebas.

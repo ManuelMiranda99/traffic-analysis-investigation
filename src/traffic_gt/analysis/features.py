@@ -15,6 +15,7 @@ from traffic_gt.analysis.models.baseline import START_MIN
 from traffic_gt.analysis.splits import Fold, SeriesMatrix, combine_steps, horizon_steps, shift_slots
 
 N_LAGS = 6
+EVENT_FEATURE = "evento_programado"  # columna de M.exog (solo Guatemala)
 
 
 def _nan(f, *a, **k):
@@ -109,15 +110,19 @@ def target_features(M: SeriesMatrix, train_idx: np.ndarray, h_min: int) -> dict[
         "prev_day_t": _take_days(Y, np.arange(Y.shape[1]) - 1),
         "prev_week_t": _take_days(Y, prev_same_dow(M.dow)),
     }
+    # D-18: los eventos programados (obras, eventos masivos anunciados) se conocen antes del pronóstico,
+    # así que se puede usar su valor en la franja objetivo. Los imprevistos nunca entran como variable.
+    if EVENT_FEATURE in M.exog:
+        prof["evento_prog_t"] = np.nan_to_num(M.exog[EVENT_FEATURE])
     out = {k: combine_steps({lo: shift_slots(v, lo), hi: shift_slots(v, hi)}, h_min, M.freq_min)
            for k, v in prof.items()}
     out["target_min"] = START_MIN + np.broadcast_to(np.arange(S), Y.shape) * M.freq_min + h_min
     return out
 
 
-def design(M: SeriesMatrix, fold: Fold, h_min: int, orig: dict | None = None):
-    """Devuelve (nombres, X (R, D, S, F)) con todas las variables para el horizonte h."""
+def design(M: SeriesMatrix, fold: Fold, h_min: int, orig: dict | None = None, exclude: tuple[str, ...] = ()):
+    """Devuelve (nombres, X (R, D, S, F)) con todas las variables para el horizonte h, menos `exclude`."""
     orig = orig if orig is not None else origin_features(M)
-    feats = {**orig, **target_features(M, fold.train, h_min)}
+    feats = {k: v for k, v in {**orig, **target_features(M, fold.train, h_min)}.items() if k not in exclude}
     names = list(feats)
     return names, np.stack([np.asarray(feats[n], dtype=float) for n in names], axis=-1)

@@ -22,7 +22,7 @@
 - [x] Módulos `splits.py`, `baseline.py`, `sarima.py`, `gbm.py`, `evaluate.py` y `scripts/run_backtest.py`.
 - [x] Backtest completo en Bogotá y PEMS-BAY: tabla de métricas de los 3 modelos. El tiempo de ajuste de SARIMA(s=96) se mide en PEMS-BAY.
 - [x] Notebook 03 (solo para el **Anexo B**; nunca en resultados).
-- [ ] Decisión SARIMA vs. fallback registrada en `docs/decisiones.md` (16-nov).
+- [x] Decisión SARIMA vs. fallback registrada en `docs/decisiones.md` (16-nov): D-23, SARIMA estacional.
 - [x] Pruebas de no fuga pasando (`tests/test_splits_no_leakage.py`, 16 pruebas en total).
 
 ## Cómo correrlo

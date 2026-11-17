@@ -22,6 +22,9 @@ PERIODS = [
     ("pico_pm", 16 * 60, 19 * 60),
 ]
 DOW_NAMES = ["lun", "mar", "mie", "jue", "vie"]
+# Columnas de M.exog usadas solo para evaluar (D-18), nunca como variables de los modelos.
+EVENT_FLAG = "evento_atipico"
+REVIEWED_FLAG = "bitacora_revisada"
 
 
 def period_of(minute_of_day: np.ndarray) -> np.ndarray:
@@ -40,6 +43,12 @@ def forecast_table(
     frames = []
     for h in horizons:
         y = targets(M.Y[:, fold.test], h, M.freq_min).ravel()
+        flags = {}
+        if EVENT_FLAG in M.exog:  # D-18: bandera de evento (programado o imprevisto) en la franja objetivo
+            ev = np.nan_to_num(M.exog[EVENT_FLAG][:, fold.test])
+            flags["con_evento"] = targets(ev, h, M.freq_min).ravel() > 0
+        if REVIEWED_FLAG in M.exog:  # sin bitácora revisada, con_evento = False no significa "sin evento"
+            flags["bitacora_revisada"] = np.nan_to_num(M.exog[REVIEWED_FLAG][:, fold.test]).ravel() > 0
         cols = {m: p[h].ravel() for m, p in preds.items()}
         ok = ~np.isnan(y)
         for v in cols.values():
@@ -60,6 +69,8 @@ def forecast_table(
         base["target_min"] = tmin
         base["period"] = period_of(tmin)
         base["dow"] = np.asarray(DOW_NAMES, dtype=object)[base["date"].dt.day_of_week.to_numpy()]
+        for k, v in flags.items():
+            base[k] = v[ok]
         for m, v in cols.items():
             frames.append(base.assign(model=m, y_pred=v[ok]))
     df = pd.concat(frames, ignore_index=True)

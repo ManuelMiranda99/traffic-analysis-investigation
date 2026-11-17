@@ -41,7 +41,7 @@ PANELS = {
     "pems_bay": ROOT / "data/external/pems_bay/panel.parquet",
     "guatemala": ROOT / "data/processed/dataset_modelo.parquet",  # dataset único (D-19)
 }
-DEFAULT_MODELS = ["ha", "ha_franja", "ha_pool", "persistencia", "naive_estacional", "sarima", "gbm", "reg_lineal", "reg_lightgbm"]
+DEFAULT_MODELS = ["ha", "ha_franja", "ha_pool", "persistencia", "naive_estacional", "sarima", "gbm", "gbm_sin_eventos", "reg_lineal", "reg_lightgbm"]
 
 
 def load(dataset: str) -> SeriesMatrix:
@@ -49,7 +49,8 @@ def load(dataset: str) -> SeriesMatrix:
     if dataset == "guatemala" and "provider" in p.columns:
         p = p[p["provider"] == "google"]
     validate_panel(p)
-    return SeriesMatrix.from_panel(p, exog=["evento_programado", "dia_pago"])  # exógenas solo en Guatemala
+    # Exógenas solo en Guatemala. evento_atipico y bitacora_revisada se usan solo para evaluar (D-18).
+    return SeriesMatrix.from_panel(p, exog=["evento_programado", "dia_pago", "evento_atipico", "bitacora_revisada"])
 
 
 def main() -> None:
@@ -111,6 +112,10 @@ def main() -> None:
     metrics(df, ["route_id"]).to_csv(out / "metrics_route.csv", index=False)
     metrics(df, ["period"]).to_csv(out / "metrics_period.csv", index=False)
     metrics(df, ["fold"]).to_csv(out / "metrics_fold.csv", index=False)
+    if "con_evento" in df.columns:  # D-18: métricas con y sin franjas con evento, solo días con bitácora revisada
+        rev = df[df["bitacora_revisada"]] if "bitacora_revisada" in df.columns else df
+        if len(rev):
+            summary_table(rev, ["con_evento"], n_boot=a.n_boot).to_csv(out / "metrics_evento.csv", index=False)
     (out / "run_info.json").write_text(json.dumps(info, indent=2, default=str))
 
     pd.set_option("display.width", 200)

@@ -109,3 +109,52 @@ def test_regresion_sin_rezagos_no_mira_el_dia_de_prueba():
         p2 = get_model(name).fit(M2, fold).predict(M2, fold, [10, 60])
         for h in (10, 60):
             np.testing.assert_allclose(p1[h], p2[h], equal_nan=True)
+
+
+def _with_events(M):
+    """Copia de M con un evento programado y uno imprevisto en el primer día de prueba (franjas 30–35)."""
+    M = copy.deepcopy(M)
+    d = guatemala_folds(M.days)[0].test[0]
+    prog, imp, rev = (np.zeros_like(M.Y) for _ in range(3))
+    prog[0, d, 30:36] = 1
+    imp[1, d, 30:36] = 1
+    rev[:] = 1
+    M.exog = {"evento_programado": prog, "evento_atipico": imp, "bitacora_revisada": rev}
+    return M, d
+
+
+def test_evento_programado_en_franja_objetivo():
+    """D-18: LightGBM usa el evento programado de la franja objetivo (se conoce de antemano)."""
+    M, d = _with_events(toy_matrix())
+    fold = guatemala_folds(M.days)[0]
+    names, X = design(M, fold, 20)
+    ev = X[..., names.index("evento_prog_t")]
+    assert ev[0, d, 28] == 1 and ev[0, d, 27] == 0  # origen 28 + 2 pasos = franja 30
+    names_sin, _ = design(M, fold, 20, exclude=("evento_prog_t",))
+    assert "evento_prog_t" not in names_sin
+    assert "evento_prog_t" not in design(toy_matrix(), fold, 20)[0]  # sin exógenas (Bogotá), no aparece
+
+
+def test_eventos_imprevistos_no_entran_al_modelo():
+    """D-18: `evento_atipico` (imprevistos) solo se usa para evaluar; no cambia las variables."""
+    M, _ = _with_events(toy_matrix())
+    fold = guatemala_folds(M.days)[0]
+    M2 = copy.deepcopy(M)
+    M2.exog["evento_atipico"] = np.ones_like(M.Y)
+    np.testing.assert_array_equal(design(M, fold, 30)[1], design(M2, fold, 30)[1])
+
+
+def test_forecast_table_marca_franjas_con_evento():
+    from traffic_gt.analysis.evaluate import forecast_table
+
+    M, d = _with_events(toy_matrix())
+    fold = guatemala_folds(M.days)[0]
+    preds = {"ha": get_model("ha").fit(M, fold).predict(M, fold, [10, 15])}
+    df = forecast_table(M, fold, preds, [10, 15])
+    sel = (df["route_id"] == M.routes[1]) & (df["date"] == M.days[d])
+    on = df[sel & (df["horizon_min"] == 10)].set_index("origin_slot")["con_evento"]
+    assert on[29] and on[34] and not on[28] and not on[35]
+    on15 = df[sel & (df["horizon_min"] == 15)].set_index("origin_slot")["con_evento"]
+    assert on15[28] and on15[34] and not on15[27]  # 15 min = franjas o+1 y o+2
+    assert not df.loc[df["route_id"] == M.routes[0], "con_evento"].any()  # el programado no es imprevisto
+    assert df["bitacora_revisada"].all()

@@ -1,0 +1,6 @@
+,Retraso Google,Duración Mapbox,Congestión Mapbox,Mapbox vs. su típico,Lluvia
+Retraso Google,1.0,0.81,0.55,0.33,0.05
+Duración Mapbox,0.81,1.0,0.65,0.43,-0.02
+Congestión Mapbox,0.55,0.65,1.0,0.36,0.09
+Mapbox vs. su típico,0.33,0.43,0.36,1.0,0.11
+Lluvia,0.05,-0.02,0.09,0.11,1.0

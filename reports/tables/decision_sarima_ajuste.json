@@ -1,0 +1,138 @@
+{
+ "sarima_11-10": {
+  "fit_s_por_ruta_max": 18.8,
+  "fit_s_por_ruta_media": 13.9,
+  "rutas_sin_convergencia": [],
+  "order": [
+   1,
+   0,
+   1
+  ],
+  "seasonal_order": [
+   0,
+   1,
+   1
+  ],
+  "fit_total_s": 139.1
+ },
+ "sarima_fourier_11-10": {
+  "fit_s_por_ruta_max": 0.6,
+  "fit_s_por_ruta_media": 0.4,
+  "rutas_sin_convergencia": [
+   "c3_aguilar_batres_entrada",
+   "c5_ca9_norte_salida"
+  ],
+  "order": [
+   1,
+   0,
+   1
+  ],
+  "seasonal_order": [
+   0,
+   0,
+   0
+  ],
+  "fit_total_s": 4.0
+ },
+ "sarima_11-11": {
+  "fit_s_por_ruta_max": 32.9,
+  "fit_s_por_ruta_media": 18.9,
+  "rutas_sin_convergencia": [],
+  "order": [
+   1,
+   0,
+   1
+  ],
+  "seasonal_order": [
+   0,
+   1,
+   1
+  ],
+  "fit_total_s": 188.6
+ },
+ "sarima_fourier_11-11": {
+  "fit_s_por_ruta_max": 0.7,
+  "fit_s_por_ruta_media": 0.5,
+  "rutas_sin_convergencia": [
+   "c3_aguilar_batres_entrada",
+   "c4_petapa_entrada",
+   "c4_petapa_salida",
+   "c5_ca9_norte_salida"
+  ],
+  "order": [
+   1,
+   0,
+   1
+  ],
+  "seasonal_order": [
+   0,
+   0,
+   0
+  ],
+  "fit_total_s": 4.7
+ },
+ "sarima_11-12": {
+  "fit_s_por_ruta_max": 28.5,
+  "fit_s_por_ruta_media": 20.8,
+  "rutas_sin_convergencia": [],
+  "order": [
+   1,
+   0,
+   1
+  ],
+  "seasonal_order": [
+   0,
+   1,
+   1
+  ],
+  "fit_total_s": 207.5
+ },
+ "sarima_fourier_11-12": {
+  "fit_s_por_ruta_max": 0.5,
+  "fit_s_por_ruta_media": 0.3,
+  "rutas_sin_convergencia": [],
+  "order": [
+   1,
+   0,
+   1
+  ],
+  "seasonal_order": [
+   0,
+   0,
+   0
+  ],
+  "fit_total_s": 3.5
+ },
+ "sarima_11-13": {
+  "fit_s_por_ruta_max": 43.1,
+  "fit_s_por_ruta_media": 27.4,
+  "rutas_sin_convergencia": [],
+  "order": [
+   1,
+   0,
+   1
+  ],
+  "seasonal_order": [
+   0,
+   1,
+   1
+  ],
+  "fit_total_s": 273.6
+ },
+ "sarima_fourier_11-13": {
+  "fit_s_por_ruta_max": 0.7,
+  "fit_s_por_ruta_media": 0.5,
+  "rutas_sin_convergencia": [],
+  "order": [
+   1,
+   0,
+   1
+  ],
+  "seasonal_order": [
+   0,
+   0,
+   0
+  ],
+  "fit_total_s": 4.7
+ }
+}
