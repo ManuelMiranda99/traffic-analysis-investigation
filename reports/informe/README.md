@@ -21,7 +21,7 @@ Un archivo por capítulo para poder avanzar por partes. Al final se unen en un s
 | [01_introduccion.md](01_introduccion.md) | 1. Introducción | Identificación del problema y motivación | 🟡 base de A2/A3 |
 | [02_revision_literatura.md](02_revision_literatura.md) | 2. Revisión de literatura y research gap | Identificación del problema | 🟡 base de A2 |
 | [03_objetivos.md](03_objetivos.md) | 3. Pregunta, objetivos y objetivos de la solución | Definición de objetivos | 🟡 base de A3 |
-| [04_metodologia.md](04_metodologia.md) | 4. Metodología | — | 🟡 base de A3 |
+| [04_metodologia.md](04_metodologia.md) | 4. Metodología | — | 🟡 ~70 % (24-nov); faltan cifras al corte |
 | [05_diseno_artefacto.md](05_diseno_artefacto.md) | 5. Diseño y desarrollo del artefacto | Diseño y desarrollo | ⚪ F2–F5 |
 | [06_demostracion.md](06_demostracion.md) | 6. Demostración | Demostración | ⚪ F5 |
 | [07_evaluacion.md](07_evaluacion.md) | 7. Evaluación | Evaluación | ⚪ F4–F5 |

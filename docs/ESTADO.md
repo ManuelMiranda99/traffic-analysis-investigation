@@ -3,8 +3,8 @@
 > Punto de entrada de cada sesión. Lo actualiza `/cerrar-sesion` al terminar.
 > El plan completo está en [`plan_siguientes_pasos.md`](plan_siguientes_pasos.md) y las decisiones en [`decisiones.md`](decisiones.md).
 
-**Fase actual:** F2 cerrada con D-23 (16-nov). Siguiente: F3, fold 1 (21–24 nov)
-**Próximo paso concreto:** mar 17-nov: (1) repetir `/eventos-atipicos` del 16-nov (quedó `preliminar, repetir`) y hacer el del 17-nov; (2) entregar la Actividad 5 el mié 18-nov 18:00 (pegar link de Drive del CSV; cambios listos en el doc del avance); (3) empezar `analysis/cost.py` v1 (F3 tarea 3) mientras llegan los datos del fold 1.
+**Fase actual:** F3 cerrada con D-24 y tag `config-frozen` (24-nov). Siguiente: F4, corte y fold 2 (27–29 nov)
+**Próximo paso concreto:** mié 25 / jue 26-nov: (1) `/eventos-atipicos` del 23 al 26-nov (no se han revisado; desde el 20-nov corre la obra Camip del AeroMetro hasta el 19-dic → una fila `cierre_obra` por día en C2); (2) F4 tarea 9: verificar salario mínimo y ENEI en fuente primaria y juntar los precios MEM del 4 al 27-nov; (3) vie 27-nov después de las 20:50: `./scripts/sync_data.sh` (corte) y fold 2 sin cambiar nada de D-24. **No mirar datos del 23-nov en adelante antes del corte.**
 **Fecha de entrega:** primeras dos semanas de diciembre 2026 (fecha exacta pendiente). Plan mínimo si es el 7-dic: ver [F6](fases/F6_redaccion_y_entrega.md).
 
 ## Avance por fase
@@ -15,7 +15,7 @@
 | F0 | [Arranque](fases/F0_arranque.md) | 5–8 nov | 🟢 Completa (5-nov) |
 | F1 | [Datos y análisis exploratorio](fases/F1_datos_y_eda.md) | 9–13 nov | 🟢 Completa (13-nov) |
 | F2 | [Pipeline de modelos con Bogotá](fases/F2_pipeline_modelos_bogota.md) | 9–18 nov | 🟢 Completa (D-23 el 16-nov) |
-| F3 | [Fold 1: evaluación formativa](fases/F3_fold1_formativo.md) | 21–24 nov | 🟡 En curso (tarea 2b hecha) |
+| F3 | [Fold 1: evaluación formativa](fases/F3_fold1_formativo.md) | 21–24 nov | 🟢 Completa (D-24, `config-frozen` el 24-nov) |
 | F4 | [Corte y evaluación sumativa](fases/F4_corte_y_evaluacion_sumativa.md) | 27–29 nov | ⚪ Pendiente |
 | F5 | [Costo, escenarios, fuentes y demostración](fases/F5_costo_escenarios_demo.md) | 30 nov – 2 dic | ⚪ Pendiente |
 | F6 | [Redacción y entrega](fases/F6_redaccion_y_entrega.md) | 30 nov – 4 dic (buffer 11-dic) | ⚪ Pendiente |
@@ -30,7 +30,7 @@ Leyenda: ⚪ pendiente · 🟡 en curso · 🟢 completa / estable · 🔴 bloqu
 | ~~vie 13-nov~~ | ~~Congelar definición del retraso y periodos pico/valle~~ ✅ D-20 y D-21 |
 | ~~lun 16-nov~~ | ~~Decisión SARIMA estacional vs. fallback Fourier~~ ✅ D-23 |
 | mié 18-nov 18:00 | Entrega de la Actividad 5 (avance preliminar) |
-| mar 24-nov | Congelar configuración de modelos (tag `config-frozen`) |
+| ~~mar 24-nov~~ | ~~Congelar configuración de modelos~~ ✅ tag `config-frozen` (D-24) |
 | vie 27-nov 20:50 | Corte de datos para el análisis |
 | mié 2-dic | Borrador completo del informe |
 | vie 4-dic 21:00 | Versión candidata; pausar Cloud Scheduler |
@@ -38,6 +38,12 @@ Leyenda: ⚪ pendiente · 🟡 en curso · 🟢 completa / estable · 🔴 bloqu
 ## Bitácora de sesiones
 
 <!-- La más reciente arriba. Formato: fecha · qué se hizo · qué sigue · bloqueos -->
+
+### 2026-11-24
+- **Hecho:** **F3 completa.** Fold 1 de Guatemala (train 4–13, test 16–20 nov; `reports/tables/fold1_*.csv`). `scripts/seleccion_fold1.py`: SARIMA (1,0,1)(0,1,1)₉₆ por AIC (4 órdenes) y grilla de 12 combinaciones de LightGBM. **D-24**: HA oficial = `ha`, SARIMA (1,0,1), LightGBM en nivel con parámetros por defecto, lluvia y Mapbox fuera de LightGBM; commit `e6b94e1` + tag **`config-frozen`** subidos a GitHub. `src/traffic_gt/analysis/cost.py` v1 (viaje/día/mes, tiempo + combustible, % del salario, matriz 2 × 3, trabajador de referencia) + `tests/test_cost_formula.py` (7 casos a mano; 39 pruebas). Eventos atípicos 16-nov (repetido) a 20-nov: estación 3 Camip del AeroMetro (bulevar Liberación, 20-nov al 19-dic); la etapa de la Estación 2 terminó antes, sin filas del 17-nov en adelante. Metodología del informe al ~70 % (secciones 4.6–4.13).
+- **Hallazgos (fold 1):** skill vs. HA a 15 / 60 min: SARIMA 0.58 / 0.29, LightGBM 0.58 / 0.20, persistencia 0.53 / −0.12, `reg_lightgbm` 0.09 / 0.09; MAE a 15 min ≈ 2.0 min (HA 4.9). SARIMA gana a 30–60 min, sobre todo en los picos. `gbm` ≈ `gbm_sin_eventos`. Recolector 96/96 franjas del 17 al 23-nov.
+- **Sigue:** ver "Próximo paso concreto". El buscador indexa poco las notas recientes: probar páginas índice de Prensa Libre y Emisoras Unidas directamente.
+- **Bloqueos:** ninguno. Pendiente de Manuel: confirmar si se entregó la Actividad 5 (18-nov); borrar `Transcripcion-clase.txt` y decidir qué hacer con el PDF de la Actividad 5 (sin versionar).
 
 ### 2026-11-16
 - **Hecho:** **D-23: SARIMA estacional oficial**, Fourier queda como fallback fuera de `DEFAULT_MODELS` (`scripts/decision_sarima.py`, validación expandida 10–13 nov → `reports/tables/decision_sarima*.{csv,json}`; skill vs HA 0.54 vs 0.53 a 15 min y 0.24 vs 0.13 a 60 min). **F3 tarea 2b:** `evento_programado` en LightGBM (`evento_prog_t`), modelo `gbm_sin_eventos`, columnas `con_evento`/`bitacora_revisada` y `metrics_evento.csv` (solo días revisados); 3 pruebas nuevas. Eventos atípicos del 13-nov (5) y 16-nov (3, preliminar). Documento del avance para la Actividad 5 (artifact de Claude) validado contra la transcripción de la clase y contra el PDF del equipo; `scripts/figuras_actividad5.py` → `reports/figures/A5_*.png` (histograma del retraso, heatmap de concordancia, error por horizonte y mejora vs HA) y `reports/tables/A5_concordancia_spearman.csv`.
