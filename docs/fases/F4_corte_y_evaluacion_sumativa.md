@@ -6,10 +6,10 @@
 
 ## Tareas
 
-1. [ ] **Corte** (vie 27-nov después de las 20:50): `./scripts/sync_data.sh` y `panel.parquet` final.
-2. [ ] **Fold 2 (sumativo principal):** entrenar 4–20 nov, probar 23–27 nov, sin cambiar la configuración.
+1. [x] **Corte** (vie 27-nov después de las 20:50): `./scripts/sync_data.sh` y `panel.parquet` final.
+2. [x] **Fold 2 (sumativo principal):** entrenar 4–20 nov, probar 23–27 nov, sin cambiar la configuración.
 3. [ ] Métricas por modelo × horizonte (10/15/20/30/60 min; 15 min por interpolación, D-07), por corredor × sentido, por periodo y por día de la semana; skill vs. HA; intervalos por bootstrap.
-4. [ ] Reportar métricas **con y sin** el 27-nov (Black Friday).
+4. [x] Reportar métricas **con y sin** el 27-nov (Black Friday).
 5. [ ] Análisis de errores grandes: los 20 residuos más grandes por modelo cruzados con `context/eventos_atipicos.csv` y días de pago.
 6. [ ] Opcional (anexo): Diebold-Mariano, redactado como medida descriptiva, sin H₀/H₁.
 7. [ ] Sección de asociación (alcance correlacional) **sin lenguaje causal**: medianas por dow y franja, día de pago, Black Friday.
@@ -18,7 +18,7 @@
 
 ## Entregables
 
-- [ ] `data/processed/panel.parquet` final.
+- [x] `data/processed/panel.parquet` final.
 - [ ] `notebooks/04_modelos_backtest.ipynb` y `notebooks/05_resultados_error.ipynb`.
 - [ ] Tablas **T5** (modelo × horizonte), **T6** (corredor × sentido), **T7** (periodo, skill vs. HA) en `reports/tables/`.
 - [ ] Figuras **F6** (degradación por horizonte), **F7** (error por periodo × corredor), **F8** (ejemplo de un día) en `reports/figures/`.

@@ -3,8 +3,8 @@
 > Punto de entrada de cada sesión. Lo actualiza `/cerrar-sesion` al terminar.
 > El plan completo está en [`plan_siguientes_pasos.md`](plan_siguientes_pasos.md) y las decisiones en [`decisiones.md`](decisiones.md).
 
-**Fase actual:** F3 cerrada con D-24 y tag `config-frozen` (24-nov). Siguiente: F4, corte y fold 2 (27–29 nov)
-**Próximo paso concreto:** mié 25 / jue 26-nov: (1) `/eventos-atipicos` del 23 al 26-nov (no se han revisado; desde el 20-nov corre la obra Camip del AeroMetro hasta el 19-dic → una fila `cierre_obra` por día en C2); (2) F4 tarea 9: verificar salario mínimo y ENEI en fuente primaria y juntar los precios MEM del 4 al 27-nov; (3) vie 27-nov después de las 20:50: `./scripts/sync_data.sh` (corte) y fold 2 sin cambiar nada de D-24. **No mirar datos del 23-nov en adelante antes del corte.**
+**Fase actual:** F4 en curso: corte hecho y fold 2 corrido (27-nov, D-25). Figuras del póster listas.
+**Próximo paso concreto:** sáb 28 / dom 29-nov: (1) `/eventos-atipicos` del 23 al 27-nov (imprevistos; la obra Camip ya está registrada) y volver a correr `run_backtest.py --dataset guatemala --fold 2 --tag fold2` solo para obtener `metrics_evento.csv` (la configuración no cambia); (2) F4 tareas 3, 5 y 7: métricas por día de la semana, 20 residuos más grandes vs. bitácora y sección de asociación; (3) F4 tarea 9: precios MEM del 4 al 27-nov.
 **Fecha de entrega:** primeras dos semanas de diciembre 2026 (fecha exacta pendiente). Plan mínimo si es el 7-dic: ver [F6](fases/F6_redaccion_y_entrega.md).
 
 ## Avance por fase
@@ -16,7 +16,7 @@
 | F1 | [Datos y análisis exploratorio](fases/F1_datos_y_eda.md) | 9–13 nov | 🟢 Completa (13-nov) |
 | F2 | [Pipeline de modelos con Bogotá](fases/F2_pipeline_modelos_bogota.md) | 9–18 nov | 🟢 Completa (D-23 el 16-nov) |
 | F3 | [Fold 1: evaluación formativa](fases/F3_fold1_formativo.md) | 21–24 nov | 🟢 Completa (D-24, `config-frozen` el 24-nov) |
-| F4 | [Corte y evaluación sumativa](fases/F4_corte_y_evaluacion_sumativa.md) | 27–29 nov | ⚪ Pendiente |
+| F4 | [Corte y evaluación sumativa](fases/F4_corte_y_evaluacion_sumativa.md) | 27–29 nov | 🟡 En curso (corte y fold 2 el 27-nov) |
 | F5 | [Costo, escenarios, fuentes y demostración](fases/F5_costo_escenarios_demo.md) | 30 nov – 2 dic | ⚪ Pendiente |
 | F6 | [Redacción y entrega](fases/F6_redaccion_y_entrega.md) | 30 nov – 4 dic (buffer 11-dic) | ⚪ Pendiente |
 
@@ -31,13 +31,19 @@ Leyenda: ⚪ pendiente · 🟡 en curso · 🟢 completa / estable · 🔴 bloqu
 | ~~lun 16-nov~~ | ~~Decisión SARIMA estacional vs. fallback Fourier~~ ✅ D-23 |
 | mié 18-nov 18:00 | Entrega de la Actividad 5 (avance preliminar) |
 | ~~mar 24-nov~~ | ~~Congelar configuración de modelos~~ ✅ tag `config-frozen` (D-24) |
-| vie 27-nov 20:50 | Corte de datos para el análisis |
+| ~~vie 27-nov 20:50~~ | ~~Corte de datos para el análisis~~ ✅ 21:04 (D-25) |
 | mié 2-dic | Borrador completo del informe |
 | vie 4-dic 21:00 | Versión candidata; pausar Cloud Scheduler |
 
 ## Bitácora de sesiones
 
 <!-- La más reciente arriba. Formato: fecha · qué se hizo · qué sigue · bloqueos -->
+
+### 2026-11-27
+- **Hecho:** **corte de datos** (`sync_data.sh` a las 21:04; 18 días hábiles, 17,280 filas; 96/96 franjas el 27-nov) y contexto reconstruido. Obra Camip del AeroMetro registrada como evento programado en C2 del 23 al 27-nov (días sin marcar como revisados). **Fold 2 sumativo** con el código de `config-frozen` (39 pruebas OK): skill vs. HA a 15/30/60 min SARIMA 0.62/0.46/0.31, LightGBM 0.60/0.42/0.25, persistencia 0.57/0.33/−0.02; MAE a 15 min SARIMA 2.0 min vs. HA 5.3. Con y sin el 27-nov casi igual (`fold2_black_friday.csv`). **D-25.** `scripts/figuras_poster.py` → `reports/figures/poster/`: P1 heatmap, P2 perfiles por corredor, P3 histograma, P4 concordancia, P5 error por horizonte, P6 mejora vs. HA, P7 error por periodo, P8 un día de prueba (CES salida, 25-nov), P9 mapa de las 10 rutas coloreado por la mejora de SARIMA vs. HA con panel de MAE por ruta (15, 30 y 60 min).
+- **Hallazgos:** SARIMA mejora a HA en las 10 rutas a 30 min (37 % Roosevelt entrada a 59 % CES entrada); la mayor ventaja está en CES entrada, donde HA falla por mucho (MAE 11.8 min). En el pico PM SARIMA (3.3) supera claramente a LightGBM (3.9) a 30 min.
+- **Sigue:** ver "Próximo paso concreto".
+- **Bloqueos:** ninguno. Pendiente de Manuel: elegir las figuras del póster y el horizonte del mapa (15 o 30 min).
 
 ### 2026-11-24
 - **Hecho:** **F3 completa.** Fold 1 de Guatemala (train 4–13, test 16–20 nov; `reports/tables/fold1_*.csv`). `scripts/seleccion_fold1.py`: SARIMA (1,0,1)(0,1,1)₉₆ por AIC (4 órdenes) y grilla de 12 combinaciones de LightGBM. **D-24**: HA oficial = `ha`, SARIMA (1,0,1), LightGBM en nivel con parámetros por defecto, lluvia y Mapbox fuera de LightGBM; commit `e6b94e1` + tag **`config-frozen`** subidos a GitHub. `src/traffic_gt/analysis/cost.py` v1 (viaje/día/mes, tiempo + combustible, % del salario, matriz 2 × 3, trabajador de referencia) + `tests/test_cost_formula.py` (7 casos a mano; 39 pruebas). Eventos atípicos 16-nov (repetido) a 20-nov: estación 3 Camip del AeroMetro (bulevar Liberación, 20-nov al 19-dic); la etapa de la Estación 2 terminó antes, sin filas del 17-nov en adelante. Metodología del informe al ~70 % (secciones 4.6–4.13).
