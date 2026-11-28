@@ -4,7 +4,7 @@
 > El plan completo está en [`plan_siguientes_pasos.md`](plan_siguientes_pasos.md) y las decisiones en [`decisiones.md`](decisiones.md).
 
 **Fase actual:** F4 en curso: corte hecho y fold 2 corrido (27-nov, D-25). Figuras del póster listas.
-**Próximo paso concreto:** sáb 28 / dom 29-nov: (1) `/eventos-atipicos` del 23 al 27-nov (imprevistos; la obra Camip ya está registrada) y volver a correr `run_backtest.py --dataset guatemala --fold 2 --tag fold2` solo para obtener `metrics_evento.csv` (la configuración no cambia); (2) F4 tareas 3, 5 y 7: métricas por día de la semana, 20 residuos más grandes vs. bitácora y sección de asociación; (3) F4 tarea 9: precios MEM del 4 al 27-nov.
+**Próximo paso concreto:** (0) revisar las 4 versiones del póster y elegir elementos; sáb 28 / dom 29-nov: (1) `/eventos-atipicos` del 23 al 27-nov (imprevistos; la obra Camip ya está registrada) y volver a correr `run_backtest.py --dataset guatemala --fold 2 --tag fold2` solo para obtener `metrics_evento.csv` (la configuración no cambia); (2) F4 tareas 3, 5 y 7: métricas por día de la semana, 20 residuos más grandes vs. bitácora y sección de asociación; (3) F4 tarea 9: precios MEM del 4 al 27-nov.
 **Fecha de entrega:** primeras dos semanas de diciembre 2026 (fecha exacta pendiente). Plan mínimo si es el 7-dic: ver [F6](fases/F6_redaccion_y_entrega.md).
 
 ## Avance por fase
@@ -38,6 +38,12 @@ Leyenda: ⚪ pendiente · 🟡 en curso · 🟢 completa / estable · 🔴 bloqu
 ## Bitácora de sesiones
 
 <!-- La más reciente arriba. Formato: fecha · qué se hizo · qué sigue · bloqueos -->
+
+### 2026-11-28
+- **Hecho:** **segunda parte de la pregunta** (horas y costo por persona que recorre el tramo): `scripts/costo_tramo.py` → `reports/tables/costo_*.csv` y figuras P10 (horas y Q al mes por corredor), P11 (costo por viaje según la hora de salida), P12 (6 escenarios). **D-26.** Mapa del póster a 30 min. **Borrador del póster en Claude Design** (48 × 36 in, 4 versiones: A mapa al centro, B dos preguntas, C números grandes en oscuro, D recorrido 1-2-3; guion de ~2 min como nota en el lienzo): https://claude.ai/artifact/T84UYYKTjc9cBfhrFsT3kJ
+- **Hallazgos:** CES 28.3 h/mes ≈ Q524 (12.3 % del salario mínimo); CA-9 Norte 8.2 h ≈ Q152. 60 % del costo es tiempo y 40 % combustible. El error del pronóstico SARIMA vale ~Q1 por día.
+- **Sigue:** elegir versión/elementos del póster; `/eventos-atipicos` 23–27 nov; F4 tareas 3, 5, 7 y 9 (precio MEM promedio → rehacer costo).
+- **Bloqueos:** ninguno. Pendiente de Manuel: nombre de la universidad/logo y QR para el póster.
 
 ### 2026-11-27
 - **Hecho:** **corte de datos** (`sync_data.sh` a las 21:04; 18 días hábiles, 17,280 filas; 96/96 franjas el 27-nov) y contexto reconstruido. Obra Camip del AeroMetro registrada como evento programado en C2 del 23 al 27-nov (días sin marcar como revisados). **Fold 2 sumativo** con el código de `config-frozen` (39 pruebas OK): skill vs. HA a 15/30/60 min SARIMA 0.62/0.46/0.31, LightGBM 0.60/0.42/0.25, persistencia 0.57/0.33/−0.02; MAE a 15 min SARIMA 2.0 min vs. HA 5.3. Con y sin el 27-nov casi igual (`fold2_black_friday.csv`). **D-25.** `scripts/figuras_poster.py` → `reports/figures/poster/`: P1 heatmap, P2 perfiles por corredor, P3 histograma, P4 concordancia, P5 error por horizonte, P6 mejora vs. HA, P7 error por periodo, P8 un día de prueba (CES salida, 25-nov), P9 mapa de las 10 rutas coloreado por la mejora de SARIMA vs. HA con panel de MAE por ruta (15, 30 y 60 min).

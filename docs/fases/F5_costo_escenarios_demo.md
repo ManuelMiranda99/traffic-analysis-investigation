@@ -11,7 +11,7 @@
    - Costo de tiempo `H × φ × w / ocupación` con ocupación = 1.
    - Combustible extra `H × consumo_ralentí × precio_galón` (método A; método B por curva de velocidad es opcional).
    - Proporción tiempo / total (responde "qué domina el costo").
-2. [ ] **Matriz de escenarios 2 × 3:** salario mínimo vs. ingreso promedio ENEI × φ = 0.3 / 0.5 / 1.0 (tabla T8).
+2. [x] **Matriz de escenarios 2 × 3:** salario mínimo vs. ingreso promedio ENEI × φ = 0.3 / 0.5 / 1.0 (tabla T8).
 3. [ ] **Tornado** de un factor a la vez (F9) y umbral de precio de combustible en el que el combustible igualaría al tiempo.
 4. [ ] **Escenarios de hora de salida** (hipotéticos, no efectos): curva costo vs. hora de salida cada 10 min (F11) y Δ de salir ±30 min. Dos modos: "planifico el día anterior" (HA/SARIMA) y "decido 30–60 min antes" (LightGBM).
 5. [ ] **Comparación de fuentes** (`notebooks/07_fuentes_comparacion.ipynb`):
