@@ -22,7 +22,6 @@ from __future__ import annotations
 from pathlib import Path
 
 import matplotlib.pyplot as plt
-import numpy as np
 import pandas as pd
 
 from traffic_gt.analysis.cost import costo_horas, escenarios, horas_perdidas, load_yaml, params_from_yaml
@@ -106,7 +105,7 @@ def main() -> None:
     # ---------------------------------------------------- costo con el pronóstico vs. con lo observado
     pr = pd.read_parquet(PRED)
     pr = pr[(pr["model"].isin(["sarima", "ha"])) & (pr["horizon_min"] == 30)]
-    hm = lambda s: int(s[:2]) * 60 + int(s[3:])  # noqa: E731
+    hm = lambda s: int(s[:2]) * 60 + int(s[3:])
     sel = pd.concat([pr[(pr["direction"] == "entrada") & (pr["target_min"] == hm(h_in))],
                      pr[(pr["direction"] == "salida") & (pr["target_min"] == hm(h_out))]])
     agg = sel.assign(h_true=horas_perdidas(sel["y_true"] / 60), h_pred=horas_perdidas(sel["y_pred"] / 60)) \
