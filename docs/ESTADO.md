@@ -39,6 +39,11 @@ Leyenda: ⚪ pendiente · 🟡 en curso · 🟢 completa / estable · 🔴 bloqu
 
 <!-- La más reciente arriba. Formato: fecha · qué se hizo · qué sigue · bloqueos -->
 
+### 2026-11-29
+- **Hecho:** ronda 2 del póster sobre la versión A (página "Ronda 2" del mismo lienzo): R2-A tres columnas, R2-B mapa protagonista, R2-C dos bandas de color. Cambios pedidos: header azul oscuro con logo de Universidad Galileo (versión web, 266 px), Instituto de Investigación de Operaciones, Maestría en Data Science y los 3 integrantes; números de sección en color; diagrama de recolección (componente `Recoleccion`, se reutiliza en las 3); horas y Q de los 5 corredores en tabla (sin destacar uno); perfiles y costo por hora de salida separados por corredor (`P2_perfil_*.png`, `P11_costo_*.png`); gráfica de error por horizonte en lugar de la de barras 15/30/60; sección de limitaciones. Guion actualizado en una nota del lienzo.
+- **Sigue:** elegir versión de la ronda 2; conseguir el logo en alta resolución; QR; `/eventos-atipicos` 23–27 nov; F4 tareas 3, 5, 7 y 9.
+- **Bloqueos:** ninguno.
+
 ### 2026-11-28
 - **Hecho:** **segunda parte de la pregunta** (horas y costo por persona que recorre el tramo): `scripts/costo_tramo.py` → `reports/tables/costo_*.csv` y figuras P10 (horas y Q al mes por corredor), P11 (costo por viaje según la hora de salida), P12 (6 escenarios). **D-26.** Mapa del póster a 30 min. **Borrador del póster en Claude Design** (48 × 36 in, 4 versiones: A mapa al centro, B dos preguntas, C números grandes en oscuro, D recorrido 1-2-3; guion de ~2 min como nota en el lienzo): https://claude.ai/artifact/T84UYYKTjc9cBfhrFsT3kJ
 - **Hallazgos:** CES 28.3 h/mes ≈ Q524 (12.3 % del salario mínimo); CA-9 Norte 8.2 h ≈ Q152. 60 % del costo es tiempo y 40 % combustible. El error del pronóstico SARIMA vale ~Q1 por día.

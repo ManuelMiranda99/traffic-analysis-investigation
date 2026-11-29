@@ -180,6 +180,25 @@ def figuras(res: pd.DataFrame, hs: pd.DataFrame, esc: pd.DataFrame, p) -> None:
     fig.savefig(FIG / "P11_costo_hora_salida.png")
     plt.close(fig)
 
+    # P11 por corredor: una imagen por corredor, mismo eje Y
+    names = {"c1_roosevelt": "Roosevelt", "c2_ces": "Carretera a El Salvador", "c3_aguilar_batres": "Aguilar Batres",
+             "c4_petapa": "Petapa", "c5_ca9_norte": "CA-9 Norte"}
+    ymax = hs["costo_viaje_q"].max() * 1.08
+    for cid, name in names.items():
+        fig, ax = plt.subplots(figsize=(6.4, 3.8))
+        for direc, col in (("entrada", BLUE), ("salida", ORANGE)):
+            s = hs[(hs["corridor_id"] == cid) & (hs["direction"] == direc)].sort_values("slot_idx")
+            ax.plot(5 + s["slot_idx"] / 6, s["costo_viaje_q"], color=col, linewidth=2.6)
+        ax.set_ylim(0, ymax)
+        ax.set_xlim(5, 21)
+        ax.set_xticks([6, 9, 12, 15, 18, 21], ["6:00", "9:00", "12:00", "15:00", "18:00", "21:00"])
+        ax.set_ylabel("Q por viaje")
+        ax.set_title(name, fontsize=16)
+        ax.grid(axis="y", color=GRID, linewidth=0.8)
+        ax.set_axisbelow(True)
+        fig.savefig(FIG / f"P11_costo_{cid}.png")
+        plt.close(fig)
+
     # P12: matriz de escenarios (Q/mes) para el corredor más costoso y el promedio de los 5
     piv = esc.pivot_table(index="corridor_id", columns=["base", "fraccion"], values="costo_mes_q")
     piv = piv.loc[res.index]

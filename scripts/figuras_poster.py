@@ -119,6 +119,28 @@ def perfiles(d: pd.DataFrame) -> None:
     plt.close(fig)
 
 
+def perfiles_individuales(d: pd.DataFrame) -> None:
+    """Una imagen por corredor (P2_perfil_<corredor>.png), mismo eje Y, para acomodarlas en una cuadrícula."""
+    x = d.assign(m=d["delay_s"] / 60, h=5 + d["slot_idx"] / 6)
+    for cid in SHORT:
+        fig, ax = plt.subplots(figsize=(6.4, 3.8))
+        for direc, col in (("entrada", BLUE), ("salida", ORANGE)):
+            g = x[(x["corridor_id"] == cid) & (x["direction"] == direc)].groupby("h")["m"]
+            q = g.quantile([0.25, 0.5, 0.75]).unstack()
+            ax.fill_between(q.index, q[0.25], q[0.75], color=col, alpha=0.18, linewidth=0)
+            ax.plot(q.index, q[0.5], color=col, linewidth=2.6)
+        ax.axhline(0, color=INK2, linewidth=0.8)
+        ax.set_ylim(-6, 60)
+        ax.set_xlim(5, 21)
+        ax.set_xticks([6, 9, 12, 15, 18, 21], ["6:00", "9:00", "12:00", "15:00", "18:00", "21:00"])
+        ax.set_ylabel("Retraso (min)")
+        ax.set_title(CORR[cid], fontsize=16)
+        ax.grid(axis="y", color=GRID, linewidth=0.8)
+        ax.set_axisbelow(True)
+        fig.savefig(OUT / f"P2_perfil_{cid}.png")
+        plt.close(fig)
+
+
 def histograma(d: pd.DataFrame) -> None:
     y = d["delay_s"].dropna() / 60
     med, neg = y.median(), (y < 0).mean()
@@ -432,6 +454,7 @@ def main() -> None:
     p = pd.read_parquet(PRED)
     heatmap(d)
     perfiles(d)
+    perfiles_individuales(d)
     histograma(d)
     concordancia(d)
     error_horizonte(p)
