@@ -41,7 +41,8 @@ Leyenda: ⚪ pendiente · 🟡 en curso · 🟢 completa / estable · 🔴 bloqu
 
 ### 2026-11-29
 - **Hecho:** ronda 2 del póster sobre la versión A (página "Ronda 2" del mismo lienzo): R2-A tres columnas, R2-B mapa protagonista, R2-C dos bandas de color. Cambios pedidos: header azul oscuro con logo de Universidad Galileo (versión web, 266 px), Instituto de Investigación de Operaciones, Maestría en Data Science y los 3 integrantes; números de sección en color; diagrama de recolección (componente `Recoleccion`, se reutiliza en las 3); horas y Q de los 5 corredores en tabla (sin destacar uno); perfiles y costo por hora de salida separados por corredor (`P2_perfil_*.png`, `P11_costo_*.png`); gráfica de error por horizonte en lugar de la de barras 15/30/60; sección de limitaciones. Guion actualizado en una nota del lienzo.
-- **Sigue:** elegir versión de la ronda 2; conseguir el logo en alta resolución; QR; `/eventos-atipicos` 23–27 nov; F4 tareas 3, 5, 7 y 9.
+- **Decisión (29-nov):** Manuel elige **R2-A** como base; el error por horizonte pasa a la versión ancha (`P5_error_por_horizonte_ancho.png`), del mismo ancho que el mapa.
+- **Sigue:** afinar R2-A; conseguir el logo en alta resolución; QR; `/eventos-atipicos` 23–27 nov; F4 tareas 3, 5, 7 y 9.
 - **Bloqueos:** ninguno.
 
 ### 2026-11-28

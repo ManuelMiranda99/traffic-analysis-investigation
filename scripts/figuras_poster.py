@@ -197,15 +197,17 @@ def mae_table(p: pd.DataFrame, by: list[str]) -> pd.DataFrame:
     return t
 
 
-def error_horizonte(p: pd.DataFrame) -> None:
+def error_horizonte(p: pd.DataFrame, figsize=(8, 4.4), nombre="P5_error_por_horizonte.png", ncol=2) -> None:
+    """`figsize=(16, 4.3)` da la versión ancha (mismo ancho que el mapa P9) para el póster."""
     t = mae_table(p, ["horizon_min"])
-    fig, ax = plt.subplots(figsize=(8, 4.4))
+    fig, ax = plt.subplots(figsize=figsize)
     for m, label, col, ls in MODELS:
         g = t[t["model"] == m].sort_values("horizon_min")
         ax.plot(g["horizon_min"], g["mae_min"], color=col, linestyle=ls, linewidth=2.5, marker="o",
                 markersize=6, label=label)
         last = g.iloc[-1]
-        ax.annotate(f"{last['mae_min']:.1f}", (last["horizon_min"], last["mae_min"]), xytext=(7, 0),
+        dy = {"persistencia": 7, "ha": -7}.get(m, 0)  # 5.6 y 5.5 quedan juntos a 60 min
+        ax.annotate(f"{last['mae_min']:.1f}", (last["horizon_min"], last["mae_min"]), xytext=(7, dy),
                     textcoords="offset points", va="center", color=col, fontsize=11, fontweight="bold")
     ax.set_xticks([10, 15, 20, 30, 60])
     ax.set_xlabel("¿Con cuánta anticipación se pronostica? (minutos)")
@@ -213,8 +215,8 @@ def error_horizonte(p: pd.DataFrame) -> None:
     ax.set_ylim(0, max(6.5, t["mae_min"].max() * 1.1))
     ax.set_title(f"Error de pronóstico por horizonte (más bajo = mejor; {TEST_TXT})")
     ax.grid(axis="y", color=GRID, linewidth=0.8)
-    ax.legend(fontsize=10, loc="upper left", ncol=2)
-    fig.savefig(OUT / "P5_error_por_horizonte.png")
+    ax.legend(fontsize=11, loc="upper left", ncol=ncol)
+    fig.savefig(OUT / nombre)
     plt.close(fig)
 
 
@@ -458,6 +460,7 @@ def main() -> None:
     histograma(d)
     concordancia(d)
     error_horizonte(p)
+    error_horizonte(p, figsize=(16, 4.3), nombre="P5_error_por_horizonte_ancho.png", ncol=4)
     mejora(p)
     error_periodo(p)
     dia_ejemplo(p)
