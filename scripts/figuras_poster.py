@@ -431,14 +431,10 @@ def _dibuja_mapa(fig, ax, routes: list[dict], t: pd.DataFrame, h: int, cbar_rect
     cax = fig.add_axes(cbar_rect)
     tk = np.arange(lo_, hi_ + 1e-9, 0.05)
     sm = plt.cm.ScalarMappable(norm=norm, cmap=cmap)
-    if lateral:  # barra vertical a la derecha del mapa, con el texto arriba y la nota debajo
+    if lateral:  # solo la barra vertical a la derecha del mapa (la explicación se da en la presentación)
         cb = fig.colorbar(sm, cax=cax, orientation="vertical")
-        cb.set_ticks(tk, labels=[f"{100 * v:.0f} %" for v in tk], fontsize=13 * k)
+        cb.set_ticks(tk, labels=[f"−{100 * v:.0f} %" for v in tk], fontsize=15 * k)
         cb.outline.set_visible(False)
-        cax.text(0.0, 1.04, "Menos error que el\npromedio histórico\n(SARIMA, a " + f"{h} min)", transform=cax.transAxes,
-                 fontsize=13 * k, color=INK, fontweight="bold", va="bottom", ha="left")
-        cax.text(0.0, -0.05, "Dos líneas por corredor:\nuna por sentido, a la\nderecha de la dirección\nde viaje; la flecha\n"
-                 "indica el sentido.", transform=cax.transAxes, fontsize=14 * k, color=INK, va="top", ha="left")
         return
     cb = fig.colorbar(sm, cax=cax, orientation="horizontal")
     cb.set_ticks(tk, labels=[f"{100 * v:.0f} %" for v in tk])
@@ -502,12 +498,12 @@ def mapa_separado(p: pd.DataFrame, h: int = 30, model: str = "sarima") -> None:
     lat0, lat1, lon0, lon1 = _extension_mapa(routes)
     xa, ya = _merc([lat0, lat1], [lon0, lon1])
     ratio = (ya[1] - ya[0]) / (xa[1] - xa[0])
-    hm, side, top = 6.6, 3.0, 0.55
+    hm, side, top = 7.6, 1.35, 0.55
     wm = hm / ratio
     W, H = wm + side, hm + top
     fig = plt.figure(figsize=(W, H))
     ax = fig.add_axes([0.0, 0.0, wm / W, hm / H])
-    _dibuja_mapa(fig, ax, routes, t, h, [(wm + 0.45) / W, 0.30, 0.3 / W, 0.40], lateral=True, k=1.3,
+    _dibuja_mapa(fig, ax, routes, t, h, [(wm + 0.15) / W, 0.12, 0.32 / W, 0.72], lateral=True, k=1.3,
                  etiquetas={"c2_ces": (-10, -62), "c5_ca9_norte": (-150, 26)})
     fig.suptitle(f"Las 10 rutas: cuánto mejora el pronóstico a {h} min", x=0.005, y=0.995,
                  ha="left", va="top", fontsize=19, fontweight="bold")
