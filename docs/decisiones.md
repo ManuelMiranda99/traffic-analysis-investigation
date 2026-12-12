@@ -114,3 +114,9 @@
 - *Resultados (base):* Carretera a El Salvador 81 min/día, **28.3 h/mes, Q524/mes (12.3 % del salario mínimo)**; Aguilar Batres 17.6 h, Q326; Petapa 15.3 h, Q283; Roosevelt 12.9 h, Q238; CA-9 Norte 8.2 h, Q152. Matriz 2 × 3 (T8): Q111–Q839 al mes según corredor y escenario.
 - *Pronóstico y costo:* con SARIMA a 30 min el costo del día (ida + vuelta) se estima con un error medio de **Q0.99** (HA: Q2.79), sobre un costo observado medio de Q13.21 por día (fold 2).
 - El precio del galón sigue provisional (D-13); falta el promedio MEM 4–27 nov (F4 tarea 9). El mapa del póster usa el horizonte de 30 min (decisión de Manuel). Tablas: `reports/tables/costo_*.csv`; figuras P10–P12.
+
+**D-27 (2026-12-11) — Póster final R5 y cierre del proyecto.**
+- *Póster:* versión R5 (base R4-A) en la página "Ronda 5" del lienzo, para imprimir a 48 × 36 in. Texto mínimo ~23 pt impreso; figuras `P2_perfil_*_poster.png`, `P9m_mapa_solo_h30.png` y `P9e_error_por_ruta_h30.png` regeneradas con letra más grande y solo con datos hasta el 27-nov (D-25). Los escenarios de costo se muestran como rangos entre corredores (Q111–Q397, Q144–Q524, Q228–Q839) en lugar del mapa de calor P12.
+- *Legibilidad:* un agente revisor estimó los tamaños impresos y la vista a 2 m; se aplicaron sus ajustes (mapa más grande, rutas pálidas con más color, etiquetas y nota del mapa más grandes, nombre "SARIMA estacional" uniforme).
+- *Repositorio:* se hace público el 11-dic para que el QR del póster abra las referencias; antes se verificó que el historial no contiene llaves ni datos.
+- *Cierre:* recolección terminada y recursos de nube desmontados el 11-dic (solo se conserva el bucket de datos crudos).

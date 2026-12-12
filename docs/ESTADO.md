@@ -3,15 +3,15 @@
 > Punto de entrada de cada sesión. Lo actualiza `/cerrar-sesion` al terminar.
 > El plan completo está en [`plan_siguientes_pasos.md`](plan_siguientes_pasos.md) y las decisiones en [`decisiones.md`](decisiones.md).
 
-**Fase actual:** F4 en curso: corte hecho y fold 2 corrido (27-nov, D-25). Figuras del póster listas.
-**Próximo paso concreto:** (0) revisar las 4 versiones del póster y elegir elementos; sáb 28 / dom 29-nov: (1) `/eventos-atipicos` del 23 al 27-nov (imprevistos; la obra Camip ya está registrada) y volver a correr `run_backtest.py --dataset guatemala --fold 2 --tag fold2` solo para obtener `metrics_evento.csv` (la configuración no cambia); (2) F4 tareas 3, 5 y 7: métricas por día de la semana, 20 residuos más grandes vs. bitácora y sección de asociación; (3) F4 tarea 9: precios MEM del 4 al 27-nov.
+**Fase actual:** Proyecto finalizado (11-dic-2026). Póster final R5 listo para imprimir (D-27); recolección terminada y nube desmontada.
+**Próximo paso concreto:** ninguno. Si se retoma: imprimir el póster R5 a 48 × 36 in desde el lienzo y sustituir el logo de Galileo por uno en alta resolución.
 **Fecha de entrega:** primeras dos semanas de diciembre 2026 (fecha exacta pendiente). Plan mínimo si es el 7-dic: ver [F6](fases/F6_redaccion_y_entrega.md).
 
 ## Avance por fase
 
 | Fase | Archivo | Fechas | Estado |
 |---|---|---|---|
-| — | [Operación diaria del recolector](fases/00_operacion_diaria.md) | 4-nov → 4-dic | 🟢 En curso (recolectando) |
+| — | [Operación diaria del recolector](fases/00_operacion_diaria.md) | 4-nov → 11-dic | 🟢 Terminada (pausada y desmontada el 11-dic) |
 | F0 | [Arranque](fases/F0_arranque.md) | 5–8 nov | 🟢 Completa (5-nov) |
 | F1 | [Datos y análisis exploratorio](fases/F1_datos_y_eda.md) | 9–13 nov | 🟢 Completa (13-nov) |
 | F2 | [Pipeline de modelos con Bogotá](fases/F2_pipeline_modelos_bogota.md) | 9–18 nov | 🟢 Completa (D-23 el 16-nov) |
@@ -38,6 +38,11 @@ Leyenda: ⚪ pendiente · 🟡 en curso · 🟢 completa / estable · 🔴 bloqu
 ## Bitácora de sesiones
 
 <!-- La más reciente arriba. Formato: fecha · qué se hizo · qué sigue · bloqueos -->
+
+### 2026-12-11
+- **Hecho:** rondas 3, 4 y 5 del póster en el lienzo (https://claude.ai/artifact/T84UYYKTjc9cBfhrFsT3kJ). R3: correos, introducción, objetivos, metodología en 4 pasos, conclusiones y QR a `reports/informe/referencias.md`. R4: lateral de R3-B + banda de conclusiones de R3-C; Manuel elige **R4-A** y se separa el mapa del error por ruta (P9m y P9e). **R5 (final):** letra más grande en todo el póster y en las figuras, metodología en palabras clave, escenarios de costo como lista, columna 3 más ancha, panel azul pálido y limitaciones en durazno; revisión de legibilidad a 2 m con un agente y sus ajustes aplicados (mapa más grande y con más contraste). `figuras_poster.py` filtra al corte del 27-nov. Recolección pausada y recursos de nube desmontados (ver `bitacora_recoleccion.md`). Repositorio hecho público para que funcione el QR. **D-27.**
+- **Sigue:** nada; proyecto finalizado.
+- **Bloqueos:** ninguno. Pendiente menor: logo de Galileo en alta resolución.
 
 ### 2026-11-29
 - **Hecho:** ronda 2 del póster sobre la versión A (página "Ronda 2" del mismo lienzo): R2-A tres columnas, R2-B mapa protagonista, R2-C dos bandas de color. Cambios pedidos: header azul oscuro con logo de Universidad Galileo (versión web, 266 px), Instituto de Investigación de Operaciones, Maestría en Data Science y los 3 integrantes; números de sección en color; diagrama de recolección (componente `Recoleccion`, se reutiliza en las 3); horas y Q de los 5 corredores en tabla (sin destacar uno); perfiles y costo por hora de salida separados por corredor (`P2_perfil_*.png`, `P11_costo_*.png`); gráfica de error por horizonte en lugar de la de barras 15/30/60; sección de limitaciones. Guion actualizado en una nota del lienzo.
