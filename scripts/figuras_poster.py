@@ -6,6 +6,7 @@ Uso: uv run --group analysis python scripts/figuras_poster.py
 Entradas: data/processed/dataset_modelo.parquet, data/backtests/guatemala/expanding_fold2/predictions.parquet,
           config/corridors.json (trazos de las rutas).
 Salidas: reports/figures/poster/P*.png y reports/tables/poster_*.csv
+          (P9m/P9e: el mapa y el error por ruta de P9 por separado, a 30 min)
 Mapa base: teselas de OpenStreetMap (© OpenStreetMap contributors), en caché en data/cache/tiles/.
 """
 
@@ -53,6 +54,7 @@ MODELS = [  # (id, etiqueta, color, estilo)
     ("sarima", "SARIMA estacional", BLUE, "-"),
 ]
 TEST_TXT = "prueba 23-27 nov"
+CORTE = pd.Timestamp("2026-11-27")  # último día del corte de datos (D-25)
 
 
 def route_label(route_id: str) -> str:
@@ -119,11 +121,14 @@ def perfiles(d: pd.DataFrame) -> None:
     plt.close(fig)
 
 
-def perfiles_individuales(d: pd.DataFrame) -> None:
-    """Una imagen por corredor (P2_perfil_<corredor>.png), mismo eje Y, para acomodarlas en una cuadrícula."""
+def perfiles_individuales(d: pd.DataFrame, figsize=(6.4, 3.8), sufijo: str = "", fs: float = 12) -> None:
+    """Una imagen por corredor (P2_perfil_<corredor><sufijo>.png), mismo eje Y, para acomodarlas en una cuadrícula.
+
+    `figsize=(5.0, 2.55), sufijo="_poster", fs=13` es la versión del póster final (columna de ~790 px).
+    """
     x = d.assign(m=d["delay_s"] / 60, h=5 + d["slot_idx"] / 6)
     for cid in SHORT:
-        fig, ax = plt.subplots(figsize=(6.4, 3.8))
+        fig, ax = plt.subplots(figsize=figsize)
         for direc, col in (("entrada", BLUE), ("salida", ORANGE)):
             g = x[(x["corridor_id"] == cid) & (x["direction"] == direc)].groupby("h")["m"]
             q = g.quantile([0.25, 0.5, 0.75]).unstack()
@@ -133,11 +138,13 @@ def perfiles_individuales(d: pd.DataFrame) -> None:
         ax.set_ylim(-6, 60)
         ax.set_xlim(5, 21)
         ax.set_xticks([6, 9, 12, 15, 18, 21], ["6:00", "9:00", "12:00", "15:00", "18:00", "21:00"])
-        ax.set_ylabel("Retraso (min)")
-        ax.set_title(CORR[cid], fontsize=16)
+        ax.set_yticks([0, 20, 40, 60])
+        ax.tick_params(labelsize=fs)
+        ax.set_ylabel("Retraso (min)", fontsize=fs)
+        ax.set_title(CORR[cid], fontsize=fs + 4)
         ax.grid(axis="y", color=GRID, linewidth=0.8)
         ax.set_axisbelow(True)
-        fig.savefig(OUT / f"P2_perfil_{cid}.png")
+        fig.savefig(OUT / f"P2_perfil_{cid}{sufijo}.png")
         plt.close(fig)
 
 
@@ -356,65 +363,84 @@ def _offset(x: np.ndarray, y: np.ndarray, d: float) -> tuple[np.ndarray, np.ndar
     return x + d * dy / L, y - d * dx / L
 
 
-def mapa(p: pd.DataFrame, h: int = 30, model: str = "sarima") -> None:
-    routes = json.loads((ROOT / "config" / "corridors.json").read_text())["routes"]
+def _tabla_mapa(p: pd.DataFrame, h: int, model: str) -> pd.DataFrame:
     t = mae_table(p[p["horizon_min"] == h], ["route_id"]).pivot(index="route_id", columns="model",
                                                                     values="mae_min")
     t["skill"] = 1 - t[model] / t["ha"]
     t.round(3).to_csv(TABLES / f"poster_mapa_ruta_h{h}.csv")
+    return t
 
+
+def _extension_mapa(routes: list[dict]) -> tuple[float, float, float, float]:
     pts = np.concatenate([np.array(r["supporting_points"]) for r in routes])
     pad = 0.012
-    lat0, lat1 = pts[:, 0].min() - pad, pts[:, 0].max() + pad
-    lon0, lon1 = pts[:, 1].min() - pad * 1.6, pts[:, 1].max() + pad * 1.6
+    return (pts[:, 0].min() - pad, pts[:, 0].max() + pad,
+            pts[:, 1].min() - pad * 1.6, pts[:, 1].max() + pad * 1.6)
 
-    fig = plt.figure(figsize=(16, 9.5))
-    ax = fig.add_axes([0.0, 0.11, 0.56, 0.83])
+
+def _dibuja_mapa(fig, ax, routes: list[dict], t: pd.DataFrame, h: int, cbar_rect: list[float],
+                 lateral: bool = False, k: float = 1.0, etiquetas: dict | None = None) -> None:
+    """Mapa base + rutas coloreadas por la mejora de SARIMA frente al promedio histórico + barra de color.
+
+    `k` escala letras, grosores y marcas (k > 1 para que se lea en el póster impreso).
+    """
+    lat0, lat1, lon0, lon1 = _extension_mapa(routes)
     basemap(ax, lat0, lat1, lon0, lon1)
     xa, ya = _merc([lat0, lat1], [lon0, lon1])
     ax.set_xlim(xa[0], xa[1])
     ax.set_ylim(ya[0], ya[1])
     ax.set_axis_off()
 
-    cmap = LinearSegmentedColormap.from_list("sk", ["#d6c9f2", "#a98ae0", "#7b5cc4", "#4b2a8f", "#1d1250"])
+    cmap = LinearSegmentedColormap.from_list("sk", ["#b9a3ea", "#9475d8", "#7b5cc4", "#4b2a8f", "#1d1250"])
     lo_, hi_ = np.floor(t["skill"].min() * 20) / 20, np.ceil(t["skill"].max() * 20) / 20
     norm = Normalize(vmin=lo_, vmax=hi_)
-    halo = [pe.Stroke(linewidth=7.5, foreground="white"), pe.Normal()]
+    halo = [pe.Stroke(linewidth=7.5 * k, foreground="white"), pe.Normal()]
     for r in routes:
         a = np.array(r["supporting_points"])
         x, y = _merc(a[:, 0], a[:, 1])
         x, y = _offset(x, y, 170)
         sk = t.at[r["route_id"], "skill"]
-        ax.plot(x, y, color=cmap(norm(sk)), linewidth=4.5, solid_capstyle="round", path_effects=halo, zorder=3)
+        ax.plot(x, y, color=cmap(norm(sk)), linewidth=4.5 * k, solid_capstyle="round", path_effects=halo, zorder=3)
         # flecha de sentido a 3/4 del trazo
-        k = int(len(x) * 0.72)
-        ax.annotate("", xy=(x[k + 1], y[k + 1]), xytext=(x[k - 1], y[k - 1]),
-                    arrowprops={"arrowstyle": "-|>", "color": INK, "lw": 0, "mutation_scale": 16}, zorder=4)
+        i = int(len(x) * 0.72)
+        ax.annotate("", xy=(x[i + 1], y[i + 1]), xytext=(x[i - 1], y[i - 1]),
+                    arrowprops={"arrowstyle": "-|>", "color": INK, "lw": 0, "mutation_scale": 16 * k}, zorder=4)
     # nombre del corredor en el punto medio del trazo de entrada
     label_pos = {"c1_roosevelt": (-20, 40), "c2_ces": (55, -10), "c3_aguilar_batres": (-150, -20),
-                 "c4_petapa": (40, -40), "c5_ca9_norte": (40, 20)}
+                 "c4_petapa": (40, -40), "c5_ca9_norte": (40, 20)} | (etiquetas or {})
     for r in routes:
         if r["direction"] != "entrada":
             continue
         a = np.array(r["supporting_points"])
         x, y = _merc(a[:, 0], a[:, 1])
-        k = len(x) // 2
+        i = len(x) // 2
         c = r["corridor_id"]
-        ax.annotate(CORR[c], (x[k], y[k]), xytext=label_pos[c], textcoords="offset points", fontsize=13,
+        ax.annotate(CORR[c], (x[i], y[i]), xytext=(label_pos[c][0] * k, label_pos[c][1] * k),
+                    textcoords="offset points", fontsize=13 * k,
                     fontweight="bold", color=INK, zorder=5,
-                    path_effects=[pe.withStroke(linewidth=4, foreground="white")],
-                    arrowprops={"arrowstyle": "-", "color": INK2, "lw": 0.8})
+                    path_effects=[pe.withStroke(linewidth=4 * k, foreground="white")],
+                    arrowprops={"arrowstyle": "-", "color": INK2, "lw": 0.8 * k})
     # Centro (El Trébol / Obelisco aprox.) como referencia
     for name, lat, lon in (("El Trébol", 14.6155, -90.5340), ("Obelisco", 14.5968, -90.5121)):
         mx, my = _merc(lat, lon)
-        ax.plot(mx, my, "o", color=INK, markersize=6, zorder=6, markeredgecolor="white")
-        ax.annotate(name, (mx, my), xytext=(6, -12), textcoords="offset points", fontsize=10, color=INK,
-                    zorder=6, path_effects=[pe.withStroke(linewidth=3, foreground="white")])
+        ax.plot(mx, my, "o", color=INK, markersize=6 * k, zorder=6, markeredgecolor="white")
+        ax.annotate(name, (mx, my), xytext=(6 * k, -12 * k), textcoords="offset points", fontsize=14 * k,
+                    color=INK, zorder=6, path_effects=[pe.withStroke(linewidth=3 * k, foreground="white")])
     ax.text(0.01, 0.01, "Mapa base © OpenStreetMap contributors", transform=ax.transAxes,
-            fontsize=8, color=INK2)
-    cax = fig.add_axes([0.03, 0.065, 0.24, 0.018])
-    cb = fig.colorbar(plt.cm.ScalarMappable(norm=norm, cmap=cmap), cax=cax, orientation="horizontal")
+            fontsize=8 * k, color=INK2)
+    cax = fig.add_axes(cbar_rect)
     tk = np.arange(lo_, hi_ + 1e-9, 0.05)
+    sm = plt.cm.ScalarMappable(norm=norm, cmap=cmap)
+    if lateral:  # barra vertical a la derecha del mapa, con el texto arriba y la nota debajo
+        cb = fig.colorbar(sm, cax=cax, orientation="vertical")
+        cb.set_ticks(tk, labels=[f"{100 * v:.0f} %" for v in tk], fontsize=13 * k)
+        cb.outline.set_visible(False)
+        cax.text(0.0, 1.04, "Menos error que el\npromedio histórico\n(SARIMA, a " + f"{h} min)", transform=cax.transAxes,
+                 fontsize=13 * k, color=INK, fontweight="bold", va="bottom", ha="left")
+        cax.text(0.0, -0.05, "Dos líneas por corredor:\nuna por sentido, a la\nderecha de la dirección\nde viaje; la flecha\n"
+                 "indica el sentido.", transform=cax.transAxes, fontsize=14 * k, color=INK, va="top", ha="left")
+        return
+    cb = fig.colorbar(sm, cax=cax, orientation="horizontal")
     cb.set_ticks(tk, labels=[f"{100 * v:.0f} %" for v in tk])
     cb.outline.set_visible(False)
     cax.set_title(f"SARIMA: % menos error que el promedio histórico, a {h} min", fontsize=10, color=INK2,
@@ -423,8 +449,9 @@ def mapa(p: pd.DataFrame, h: int = 30, model: str = "sarima") -> None:
              "de la dirección de viaje); la flecha indica el sentido.", transform=cax.transAxes,
              fontsize=10, color=INK2, va="center")
 
-    # panel derecho: MAE por ruta para HA, LightGBM y SARIMA
-    bx = fig.add_axes([0.72, 0.11, 0.27, 0.80])
+
+def _dibuja_error_ruta(bx, t: pd.DataFrame, h: int, model: str, legend_kw: dict, fs: int = 11) -> None:
+    """MAE por ruta para HA, LightGBM y SARIMA (puntos unidos), con el % de mejora de SARIMA."""
     order = list(t.sort_values(model).index)[::-1]
     ys_ = np.arange(len(order))
     for m, label, col, _ in MODELS:
@@ -434,7 +461,7 @@ def mapa(p: pd.DataFrame, h: int = 30, model: str = "sarima") -> None:
                    marker="o" if m != "ha" else "D")
     for i, rid in enumerate(order):
         bx.plot([t.at[rid, model], t.at[rid, "ha"]], [i, i], color=GRID, linewidth=3, zorder=1)
-        bx.text(t.at[rid, "ha"] + 0.25, i, f"−{100 * t.at[rid, 'skill']:.0f} %", va="center", fontsize=11,
+        bx.text(t.at[rid, "ha"] + 0.25, i, f"−{100 * t.at[rid, 'skill']:.0f} %", va="center", fontsize=fs,
                 color=INK, fontweight="bold")
     bx.set_yticks(ys_, [route_label(r) for r in order])
     bx.tick_params(axis="y", length=0)
@@ -442,21 +469,70 @@ def mapa(p: pd.DataFrame, h: int = 30, model: str = "sarima") -> None:
     bx.grid(axis="x", color=GRID, linewidth=0.8)
     bx.set_axisbelow(True)
     bx.set_xlabel(f"Error promedio a {h} min, MAE (min)")
+    bx.legend(**legend_kw)
+
+
+def mapa(p: pd.DataFrame, h: int = 30, model: str = "sarima") -> None:
+    """P9: mapa y error por ruta en una sola figura."""
+    routes = json.loads((ROOT / "config" / "corridors.json").read_text())["routes"]
+    t = _tabla_mapa(p, h, model)
+    fig = plt.figure(figsize=(16, 9.5))
+    ax = fig.add_axes([0.0, 0.11, 0.56, 0.83])
+    _dibuja_mapa(fig, ax, routes, t, h, [0.03, 0.065, 0.24, 0.018])
+    bx = fig.add_axes([0.72, 0.11, 0.27, 0.80])
+    _dibuja_error_ruta(bx, t, h, model, {"loc": "upper center", "bbox_to_anchor": (0.4, -0.08),
+                                         "fontsize": 10, "ncol": 1})
     bx.set_title(f"Error por ruta ({TEST_TXT})", fontsize=13)
-    bx.legend(loc="upper center", bbox_to_anchor=(0.4, -0.08), fontsize=10, ncol=1)
     fig.suptitle(f"Las 10 rutas del estudio y qué tan bien se pronostica el retraso en cada una "
                  f"(horizonte de {h} min)", x=0.01, y=0.99, ha="left", fontsize=16, fontweight="bold")
     fig.savefig(OUT / f"P9_mapa_rutas_h{h}.png")
     plt.close(fig)
 
 
+def mapa_separado(p: pd.DataFrame, h: int = 30, model: str = "sarima") -> None:
+    """P9 en dos figuras para el póster final (R4-A): P9m (solo el mapa) y P9e (error por ruta).
+
+    Tamaños pensados para la columna central del póster de 48 × 36 in (~1,200 px a 96 px/in): con la
+    figura de ~9 in de ancho, 1 pt de la figura se imprime como ~1.4 pt.
+    """
+    routes = json.loads((ROOT / "config" / "corridors.json").read_text())["routes"]
+    t = _tabla_mapa(p, h, model)
+
+    # mapa apaisado: el recuadro del mapa conserva su proporción y la escala de color va a la derecha
+    lat0, lat1, lon0, lon1 = _extension_mapa(routes)
+    xa, ya = _merc([lat0, lat1], [lon0, lon1])
+    ratio = (ya[1] - ya[0]) / (xa[1] - xa[0])
+    hm, side, top = 6.6, 3.0, 0.55
+    wm = hm / ratio
+    W, H = wm + side, hm + top
+    fig = plt.figure(figsize=(W, H))
+    ax = fig.add_axes([0.0, 0.0, wm / W, hm / H])
+    _dibuja_mapa(fig, ax, routes, t, h, [(wm + 0.45) / W, 0.30, 0.3 / W, 0.40], lateral=True, k=1.3,
+                 etiquetas={"c2_ces": (-10, -62), "c5_ca9_norte": (-150, 26)})
+    fig.suptitle(f"Las 10 rutas: cuánto mejora el pronóstico a {h} min", x=0.005, y=0.995,
+                 ha="left", va="top", fontsize=19, fontweight="bold")
+    fig.savefig(OUT / f"P9m_mapa_solo_h{h}.png")
+    plt.close(fig)
+
+    # error por ruta: ocupa el espacio bajo el mapa (~1,200 × 1,050 px en el póster)
+    with plt.rc_context({"font.size": 14, "axes.titlesize": 16}):
+        fig, bx = plt.subplots(figsize=(7.2, 6.4))
+        _dibuja_error_ruta(bx, t, h, model, {"loc": "upper center", "bbox_to_anchor": (0.42, -0.13),
+                                             "fontsize": 14, "ncol": 2, "frameon": False}, fs=14)
+        bx.set_title(f"Error por ruta a {h} min (más bajo = mejor)")
+        fig.savefig(OUT / f"P9e_error_por_ruta_h{h}.png")
+        plt.close(fig)
+
+
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     d = pd.read_parquet(ROOT / "data" / "processed" / "dataset_modelo.parquet")
+    d = d[d["date"] <= CORTE]  # corte de datos del póster (D-25); el dataset sigue creciendo después
     p = pd.read_parquet(PRED)
     heatmap(d)
     perfiles(d)
     perfiles_individuales(d)
+    perfiles_individuales(d, figsize=(5.0, 2.55), sufijo="_poster", fs=13)
     histograma(d)
     concordancia(d)
     error_horizonte(p)
@@ -466,6 +542,7 @@ def main() -> None:
     dia_ejemplo(p)
     for h in (15, 30, 60):
         mapa(p, h)
+    mapa_separado(p, 30)
     print("Figuras en", OUT.relative_to(ROOT))
 
 
