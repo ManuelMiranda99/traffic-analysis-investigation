@@ -4,7 +4,7 @@
 > El plan completo está en [`plan_siguientes_pasos.md`](plan_siguientes_pasos.md) y las decisiones en [`decisiones.md`](decisiones.md).
 
 **Fase actual:** Proyecto finalizado (11-dic-2026). Póster final R5 listo para imprimir (D-27); recolección terminada y nube desmontada.
-**Próximo paso concreto:** ninguno. Si se retoma: imprimir el póster R5 a 48 × 36 in desde el lienzo y sustituir el logo de Galileo por uno en alta resolución.
+**Próximo paso concreto:** ninguno. Si se retoma: imprimir el póster R5 a 48 × 36 in desde el lienzo.
 **Fecha de entrega:** primeras dos semanas de diciembre 2026 (fecha exacta pendiente). Plan mínimo si es el 7-dic: ver [F6](fases/F6_redaccion_y_entrega.md).
 
 ## Avance por fase
@@ -42,7 +42,7 @@ Leyenda: ⚪ pendiente · 🟡 en curso · 🟢 completa / estable · 🔴 bloqu
 ### 2026-12-11
 - **Hecho:** rondas 3, 4 y 5 del póster en el lienzo (https://claude.ai/artifact/T84UYYKTjc9cBfhrFsT3kJ). R3: correos, introducción, objetivos, metodología en 4 pasos, conclusiones y QR a `reports/informe/referencias.md`. R4: lateral de R3-B + banda de conclusiones de R3-C; Manuel elige **R4-A** y se separa el mapa del error por ruta (P9m y P9e). **R5 (final):** letra más grande en todo el póster y en las figuras, metodología en palabras clave, escenarios de costo como lista, columna 3 más ancha, panel azul pálido y limitaciones en durazno; revisión de legibilidad a 2 m con un agente y sus ajustes aplicados (mapa más grande y con más contraste). `figuras_poster.py` filtra al corte del 27-nov. Recolección pausada y recursos de nube desmontados (ver `bitacora_recoleccion.md`). Repositorio hecho público para que funcione el QR. **D-27.**
 - **Sigue:** nada; proyecto finalizado.
-- **Bloqueos:** ninguno. Pendiente menor: logo de Galileo en alta resolución.
+- **Bloqueos:** ninguno. Logo oficial en alta resolución tomado de la página "Nuestro logo" de galileo.edu (texto pasado a blanco para el encabezado oscuro).
 
 ### 2026-11-29
 - **Hecho:** ronda 2 del póster sobre la versión A (página "Ronda 2" del mismo lienzo): R2-A tres columnas, R2-B mapa protagonista, R2-C dos bandas de color. Cambios pedidos: header azul oscuro con logo de Universidad Galileo (versión web, 266 px), Instituto de Investigación de Operaciones, Maestría en Data Science y los 3 integrantes; números de sección en color; diagrama de recolección (componente `Recoleccion`, se reutiliza en las 3); horas y Q de los 5 corredores en tabla (sin destacar uno); perfiles y costo por hora de salida separados por corredor (`P2_perfil_*.png`, `P11_costo_*.png`); gráfica de error por horizonte en lugar de la de barras 15/30/60; sección de limitaciones. Guion actualizado en una nota del lienzo.
